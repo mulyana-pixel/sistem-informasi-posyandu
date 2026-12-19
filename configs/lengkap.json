@@ -1,0 +1,17 @@
+{
+  "namaProduk": "Posyandu Lengkap",
+  "fitur": {
+    "dataKontakIbu": true,
+    "grafikPertumbuhan": true,
+    "imunisasi": true,
+    "vitaminPmt": true,
+    "penyuluhan": true,
+    "rujukan": true,
+    "dashboardPuskesmas": true,
+    "eksporLaporan": true,
+    "pengingatJadwal": true,
+    "kanalPengingat": "whatsapp",
+    "portalIbu": true,
+    "konfirmasiKehadiran": true
+  }
+}
