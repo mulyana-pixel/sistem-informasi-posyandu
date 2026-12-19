@@ -1,6 +1,6 @@
 # Sistem Informasi Posyandu
 
-Sistem pencatatan kegiatan Posyandu satu basis kode dengan tiga konfigurasi
+Sistem pencatatan kegiatan Posyandu satu basis kode dengan 3 konfigurasi
 produk. Fitur dipilih lewat berkas konfigurasi sebelum deploy, bukan lewat
 menu di aplikasi. Domain Posyandu adalah lanjutan dari Tugas 1 (domain
 modelling) mata kuliah Rekayasa Perangkat Lunak dan Desain Sistem (RPLSD).
@@ -9,20 +9,20 @@ modelling) mata kuliah Rekayasa Perangkat Lunak dan Desain Sistem (RPLSD).
 
 | Konfigurasi | Berkas | Fitur |
 |---|---|---|
-| Posyandu Dasar | `config/p1-dasar.json` | Fitur inti, grafik pertumbuhan, penyuluhan |
-| Posyandu Menengah | `config/p2-menengah.json` | Dasar ditambah imunisasi, pengingat SMS, Portal Ibu, konfirmasi kehadiran |
-| Posyandu Lengkap | `config/p3-lengkap.json` | Semua 19 fitur, pengingat WhatsApp |
+| Posyandu Dasar | `config/p1-dasar.json` | 8 fitur: 6 inti, grafik pertumbuhan, penyuluhan |
+| Posyandu Menengah | `config/p2-menengah.json` | 14 fitur: Dasar ditambah data kontak ibu, imunisasi, pengingat SMS, Portal Ibu, konfirmasi kehadiran |
+| Posyandu Lengkap | `config/p3-lengkap.json` | 19 fitur: semua fitur aktif, pengingat WhatsApp |
 
-Enam fitur inti selalu aktif di semua produk: Autentikasi dan Peran, Data Ibu
+6 fitur inti selalu aktif di semua produk: Autentikasi dan Peran, Data Ibu
 dan Balita, Jadwal Kegiatan, Pencatatan Kunjungan, Penimbangan dan
 Pengukuran, dan Laporan Dasar. Layanan Tambahan (Imunisasi, Vitamin dan PMT,
-Penyuluhan) adalah grup OR, dipilih minimal satu. Kanal pengingat adalah grup
-XOR, WhatsApp atau SMS, dipilih tepat satu. Detail pohon fitur dan batasan
+Penyuluhan) adalah grup OR, dipilih minimal 1. Kanal pengingat adalah grup
+XOR, WhatsApp atau SMS, dipilih tepat 1. Detail pohon fitur dan batasan
 lintas-pohon ada di [docs/model-fitur.md](docs/model-fitur.md).
 
 ## Tautan live
 
-Belum deploy. Dua konfigurasi live akan ditulis di sini beserta nama
+Belum deploy. 2 konfigurasi live akan ditulis di sini beserta nama
 konfigurasinya sebelum penilaian, lengkap dengan akun demo tiap peran
 (kader, bidan/admin, dan ibu bila Portal Ibu aktif).
 
@@ -48,5 +48,5 @@ migrasi dan seed bila ada, dan cara mengganti konfigurasi produk.
 ## Dokumen
 
 - [Model fitur](docs/model-fitur.md) — pohon fitur notasi FODA, grup OR/XOR,
-  dan lima batasan lintas-pohon.
+  dan 5 batasan lintas-pohon.
 - SRS menyusul di folder `docs/`.
