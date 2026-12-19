@@ -1,10 +1,43 @@
 # Sistem Informasi Posyandu
 
-Tugas 2 Rekayasa Perangkat Lunak dan Desain Sistem (RPLSD) — Pengembangan
-Software berbasis lini produk (software product line). Domain Posyandu adalah
-lanjutan dari Tugas 1 (domain modelling).
+Sistem pencatatan kegiatan Posyandu satu basis kode dengan tiga konfigurasi
+produk. Fitur dipilih lewat berkas konfigurasi sebelum deploy, bukan lewat
+menu di aplikasi. Domain Posyandu adalah lanjutan dari Tugas 1 (domain
+modelling) mata kuliah Rekayasa Perangkat Lunak dan Desain Sistem (RPLSD).
 
-## Kelompok 7
+## Konfigurasi produk
+
+| Konfigurasi | Berkas | Fitur |
+|---|---|---|
+| Posyandu Dasar | `configs/dasar.json` | Fitur inti, grafik pertumbuhan, penyuluhan |
+| Posyandu Menengah | `configs/menengah.json` | Dasar ditambah imunisasi, pengingat SMS, Portal Ibu, konfirmasi kehadiran |
+| Posyandu Lengkap | `configs/lengkap.json` | Semua 19 fitur, pengingat WhatsApp |
+
+Enam fitur inti selalu aktif di semua produk: Autentikasi dan Peran, Data Ibu
+dan Balita, Jadwal Kegiatan, Pencatatan Kunjungan, Penimbangan dan
+Pengukuran, dan Laporan Dasar. Layanan Tambahan (Imunisasi, Vitamin dan PMT,
+Penyuluhan) adalah grup OR, dipilih minimal satu. Kanal pengingat adalah grup
+XOR, WhatsApp atau SMS, dipilih tepat satu. Detail pohon fitur dan batasan
+lintas-pohon ada di [docs/model-fitur.md](docs/model-fitur.md).
+
+## Tautan live
+
+Belum deploy. Dua konfigurasi live akan ditulis di sini beserta nama
+konfigurasinya sebelum penilaian, lengkap dengan akun demo tiap peran
+(kader, bidan/admin, dan ibu bila Portal Ibu aktif).
+
+## Teknologi
+
+Belum ditentukan. Bagian ini diisi setelah stack aplikasi diputuskan
+kelompok, termasuk frontend, backend, basis data, dan tempat deploy-nya.
+
+## Menjalankan lokal
+
+Belum bisa dijalankan, kode aplikasinya menyusul. Setelah aplikasi dibangun,
+bagian ini berisi prasyarat, langkah setup pertama kali, cara menjalankan
+migrasi dan seed bila ada, dan cara mengganti konfigurasi produk.
+
+## Anggota Kelompok 7
 
 | Nama | NIM |
 |---|---|
@@ -12,43 +45,8 @@ lanjutan dari Tugas 1 (domain modelling).
 | Sinta Nur Fauziah | 10223122 |
 | Mulyana | 10223012 |
 
-## Gambaran
+## Dokumen
 
-Satu basis kode dipakai untuk beberapa produk Posyandu. Fitur yang aktif di
-tiap produk dipilih lewat file konfigurasi, jadi perbedaan antar produk tidak
-dibuat dengan menyalin kode.
-
-Model fiturnya mempunyai 19 fitur. Enam fitur inti selalu aktif di semua
-produk: Autentikasi dan Peran, Data Ibu dan Balita, Jadwal Kegiatan,
-Pencatatan Kunjungan, Penimbangan dan Pengukuran, dan Laporan Dasar. Fitur
-lainnya opsional, termasuk Grafik Pertumbuhan, grup Layanan Tambahan
-(Imunisasi, Vitamin dan PMT, Penyuluhan — pilih minimal satu), Rujukan ke
-Puskesmas, Dashboard Puskesmas, Ekspor Laporan, Pengingat Jadwal dengan kanal
-WhatsApp atau SMS (pilih tepat satu), Portal Ibu, dan Konfirmasi Kehadiran.
-
-Detail pohon fitur, grup OR/XOR, dan batasan lintas-pohon ada di
-[docs/model-fitur.md](docs/model-fitur.md).
-
-## Tiga konfigurasi produk
-
-| Konfigurasi | Keterangan |
-|---|---|
-| Posyandu Dasar | Pencatatan dasar untuk kader, grafik pertumbuhan, dan penyuluhan. |
-| Posyandu Menengah | Dasar ditambah imunisasi, pengingat jadwal via SMS, Portal Ibu, dan konfirmasi kehadiran. |
-| Posyandu Lengkap | Semua fitur aktif, pengingat jadwal via WhatsApp. |
-
-File konfigurasinya ada di folder `configs/` (`dasar.json`, `menengah.json`,
-`lengkap.json`). Menu dan halaman fitur yang tidak aktif tidak ditampilkan.
-
-## Struktur repo
-
-```text
-.
-├── configs/   # konfigurasi tiap produk
-├── docs/      # dokumentasi, termasuk model fitur dan SRS
-└── README.md
-```
-
-## Status
-
-Struktur awal. SRS dan kode aplikasi menyusul.
+- [Model fitur](docs/model-fitur.md) — pohon fitur notasi FODA, grup OR/XOR,
+  dan lima batasan lintas-pohon.
+- SRS menyusul di folder `docs/`.
