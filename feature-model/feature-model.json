@@ -1,0 +1,44 @@
+{
+  "product": "Sistem Informasi Posyandu",
+  "mandatoryFeatures": [
+    "autentikasiDanPeran",
+    "dataIbuDanBalita",
+    "jadwalKegiatan",
+    "pencatatanKunjungan",
+    "penimbanganDanPengukuran",
+    "laporanDasar"
+  ],
+  "optionalFeatures": [
+    "dataKontakIbu",
+    "grafikPertumbuhan",
+    "imunisasi",
+    "vitaminDanPmt",
+    "penyuluhan",
+    "rujukanKePuskesmas",
+    "dashboardPuskesmas",
+    "eksporLaporan",
+    "pengingatJadwal",
+    "portalIbu",
+    "konfirmasiKehadiran"
+  ],
+  "orGroup": {
+    "layananTambahan": [
+      "imunisasi",
+      "vitaminDanPmt",
+      "penyuluhan"
+    ]
+  },
+  "xorGroup": {
+    "kanalPengingat": [
+      "whatsapp",
+      "sms"
+    ]
+  },
+  "crossTreeConstraints": [
+    "dashboardPuskesmas -> eksporLaporan",
+    "pengingatJadwal -> dataKontakIbu",
+    "rujukanKePuskesmas -> dashboardPuskesmas",
+    "portalIbu -> dataKontakIbu",
+    "konfirmasiKehadiran -> portalIbu"
+  ]
+}

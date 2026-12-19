@@ -9,9 +9,9 @@ modelling) mata kuliah Rekayasa Perangkat Lunak dan Desain Sistem (RPLSD).
 
 | Konfigurasi | Berkas | Fitur |
 |---|---|---|
-| Posyandu Dasar | `configs/dasar.json` | Fitur inti, grafik pertumbuhan, penyuluhan |
-| Posyandu Menengah | `configs/menengah.json` | Dasar ditambah imunisasi, pengingat SMS, Portal Ibu, konfirmasi kehadiran |
-| Posyandu Lengkap | `configs/lengkap.json` | Semua 19 fitur, pengingat WhatsApp |
+| Posyandu Dasar | `config/p1-dasar.json` | Fitur inti, grafik pertumbuhan, penyuluhan |
+| Posyandu Menengah | `config/p2-menengah.json` | Dasar ditambah imunisasi, pengingat SMS, Portal Ibu, konfirmasi kehadiran |
+| Posyandu Lengkap | `config/p3-lengkap.json` | Semua 19 fitur, pengingat WhatsApp |
 
 Enam fitur inti selalu aktif di semua produk: Autentikasi dan Peran, Data Ibu
 dan Balita, Jadwal Kegiatan, Pencatatan Kunjungan, Penimbangan dan
