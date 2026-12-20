@@ -15,9 +15,10 @@ lintas-pohon. Frontend membaca `GET /api/config` dan hanya menampilkan menu
 serta layar milik fitur yang aktif; endpoint fitur yang tidak aktif juga
 tidak tersedia.
 
-Kode dipisah menjadi `core/` untuk fitur inti yang selalu aktif dan
-`features/` untuk satu folder per fitur opsional, dengan nama folder yang
-sama di backend dan frontend.
+Struktur backend mengikuti pola WangiKiloan: `main.go` di root backend,
+`config-loader/` untuk pembaca dan validator konfigurasi, `core/` untuk
+fitur inti yang selalu aktif (satu berkas per area), `features/` untuk satu
+folder per fitur opsional, dan `migrations/` untuk skema PostgreSQL.
 
 Posyandu Dasar dan Posyandu Lengkap di-deploy live dari basis kode yang sama
 dengan berkas konfigurasi berbeda. Detail kebutuhan ada di

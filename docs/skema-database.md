@@ -20,7 +20,7 @@ backend saat aplikasi dinyalakan:
 | `konfirmasi_kehadiran` | KonfirmasiKehadiran | Rencana hadir ibu, unik per balita dan kegiatan, terpisah dari Kunjungan |
 
 Tabel milik fitur opsional hanya dipakai pada konfigurasi produk yang
-memilih fitur tersebut. Migrasi `002_data_contoh.sql` mengisi data contoh:
+memilih fitur tersebut. Migrasi `00002_data_contoh.sql` mengisi data contoh:
 Posyandu Melati, akun demo kader, bidan, dan ibu (kata sandi `posyandu123`),
 4 balita, 2 kegiatan, 2 kunjungan beserta penimbangannya. Migrasi dan data
 contoh aman dijalankan berulang tanpa menduplikasi data.
