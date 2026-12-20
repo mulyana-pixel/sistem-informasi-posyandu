@@ -69,3 +69,15 @@ Fitur inti dan fitur variabel menyusul di atas kerangka ini.
   dan 5 batasan lintas-pohon.
 - [SRS](docs/SRS.md) — kebutuhan, model domain, model variabilitas, dan
   matriks keterlacakan.
+
+## Pesan commit
+
+Pesan commit memakai awalan jenis perubahan dan kata kerja bahasa Inggris
+(add, update, delete), isinya bahasa Indonesia, dan mencantumkan ID
+kebutuhan yang dikerjakan:
+
+- `feat: add login dan pemeriksaan peran (FR-AUTH-01)`
+- `feat: update data ibu dan balita (FR-DATA-01)`
+- `fix: update validator konfigurasi XOR (FR-CFG-01)`
+- `chore: delete berkas lama restruktur backend`
+- `docs: update dokumen arsitektur`
