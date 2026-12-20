@@ -4,15 +4,16 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"log"
-	"net"
 	"net/http"
-	"net/url"
 	"os"
-	"time"
+
+	"github.com/jackc/pgx/v5/pgxpool"
 
 	"posyandu/backend/core/config"
+	"posyandu/backend/core/db"
 )
 
 func tulisJSON(w http.ResponseWriter, status int, isi any) {
@@ -20,25 +21,6 @@ func tulisJSON(w http.ResponseWriter, status int, isi any) {
 	w.Header().Set("Access-Control-Allow-Origin", "*")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(isi)
-}
-
-// cekDatabase memeriksa PostgreSQL bisa dihubungi lewat TCP.
-// Query data menyusul bersama fitur inti.
-func cekDatabase() string {
-	raw := os.Getenv("DATABASE_URL")
-	if raw == "" {
-		return "tidak diatur"
-	}
-	u, err := url.Parse(raw)
-	if err != nil || u.Host == "" {
-		return "DATABASE_URL tidak valid"
-	}
-	conn, err := net.DialTimeout("tcp", u.Host, 2*time.Second)
-	if err != nil {
-		return "tidak terhubung"
-	}
-	_ = conn.Close()
-	return "terhubung"
 }
 
 func main() {
@@ -52,13 +34,37 @@ func main() {
 	}
 	log.Printf("konfigurasi aktif: %s (%s)", konf.NamaProduk, path)
 
+	var pool *pgxpool.Pool
+	if databaseURL := os.Getenv("DATABASE_URL"); databaseURL != "" {
+		var err error
+		pool, err = db.Hubungkan(context.Background(), databaseURL)
+		if err != nil {
+			log.Fatalf("%v", err)
+		}
+		defer pool.Close()
+		balita, kegiatan, err := db.Ringkasan(context.Background(), pool)
+		if err != nil {
+			log.Fatalf("membaca ringkasan database: %v", err)
+		}
+		log.Printf("database terhubung, migrasi dan data contoh siap: %d balita, %d kegiatan", balita, kegiatan)
+	} else {
+		log.Printf("DATABASE_URL tidak diatur, backend jalan tanpa database")
+	}
+
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) {
-		tulisJSON(w, http.StatusOK, map[string]any{
-			"status":     "ok",
-			"namaProduk": konf.NamaProduk,
-			"database":   cekDatabase(),
-		})
+		isi := map[string]any{"status": "ok", "namaProduk": konf.NamaProduk, "database": "tidak diatur"}
+		if pool != nil {
+			balita, kegiatan, err := db.Ringkasan(r.Context(), pool)
+			if err != nil {
+				isi["database"] = "tidak terhubung"
+			} else {
+				isi["database"] = "terhubung"
+				isi["jumlahBalita"] = balita
+				isi["jumlahKegiatan"] = kegiatan
+			}
+		}
+		tulisJSON(w, http.StatusOK, isi)
 	})
 	mux.HandleFunc("GET /api/config", func(w http.ResponseWriter, r *http.Request) {
 		tulisJSON(w, http.StatusOK, map[string]any{

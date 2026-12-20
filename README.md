@@ -50,7 +50,10 @@ port 5432. Konfigurasi produk yang aktif dipilih lewat `PRODUCT_CONFIG` pada
 berkas `.env`, misalnya `config/p1-dasar.json` atau
 `config/p3-lengkap.json`, lalu jalankan ulang `docker compose up`. Backend
 menolak konfigurasi yang melanggar grup OR, grup XOR, atau batasan
-lintas-pohon. Fitur inti dan fitur variabel menyusul di atas kerangka ini.
+lintas-pohon. Skema database dan data contoh sudah dibuat otomatis saat backend
+dinyalakan. Akun demo untuk pengembangan: `kader`, `bidan`, dan `ibu`,
+kata sandi semuanya `posyandu123` (login-nya dibuat pada tahap berikutnya).
+Fitur inti dan fitur variabel menyusul di atas kerangka ini.
 
 ## Anggota Kelompok 7
 
