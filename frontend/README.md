@@ -1,6 +1,7 @@
 # Frontend
 
-Belum dibangun. Stack frontend menunggu keputusan kelompok.
+Kerangka awal sudah berjalan. Frontend memakai Next.js dan mengambil data dari REST API
+backend Go.
 
 Rencana strukturnya mengikuti model fitur:
 

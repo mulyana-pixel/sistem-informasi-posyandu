@@ -1,5 +1,7 @@
 .env
 node_modules/
+.next/
+out/
 vendor/
 __pycache__/
 *.pyc

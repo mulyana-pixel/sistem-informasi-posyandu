@@ -11,7 +11,7 @@ modelling) mata kuliah Rekayasa Perangkat Lunak dan Desain Sistem (RPLSD).
 |---|---|---|
 | Posyandu Dasar | `config/p1-dasar.json` | 8 fitur: 6 inti, grafik pertumbuhan, penyuluhan |
 | Posyandu Menengah | `config/p2-menengah.json` | 14 fitur: Dasar ditambah data kontak ibu, imunisasi, pengingat SMS, Portal Ibu, konfirmasi kehadiran |
-| Posyandu Lengkap | `config/p3-lengkap.json` | 19 fitur: semua fitur aktif, pengingat WhatsApp |
+| Posyandu Lengkap | `config/p3-lengkap.json` | 18 fitur aktif dari 19 fitur model, pengingat WhatsApp (SMS tidak aktif karena grup XOR) |
 
 6 fitur inti selalu aktif di semua produk: Autentikasi dan Peran, Data Ibu
 dan Balita, Jadwal Kegiatan, Pencatatan Kunjungan, Penimbangan dan
@@ -28,14 +28,29 @@ konfigurasinya sebelum penilaian, lengkap dengan akun demo tiap peran
 
 ## Teknologi
 
-Belum ditentukan. Bagian ini diisi setelah stack aplikasi diputuskan
-kelompok, termasuk frontend, backend, basis data, dan tempat deploy-nya.
+- Frontend: Next.js (`frontend/`)
+- Backend: Go, REST API JSON di bawah `/api` (`backend/`)
+- Basis data: PostgreSQL
+- Deployment dan menjalankan lokal: Docker Compose, satu container untuk
+  frontend, backend, dan PostgreSQL. Dua konfigurasi live memakai basis kode
+  yang sama dengan berkas konfigurasi produk yang berbeda.
 
 ## Menjalankan lokal
 
-Belum bisa dijalankan, kode aplikasinya menyusul. Setelah aplikasi dibangun,
-bagian ini berisi prasyarat, langkah setup pertama kali, cara menjalankan
-migrasi dan seed bila ada, dan cara mengganti konfigurasi produk.
+Kerangka aplikasi sudah bisa dijalankan lokal dengan Docker Compose:
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+Frontend Next.js terbuka di `http://localhost:3000`, backend Go di
+`http://localhost:8080` (`GET /health` dan `GET /api/config`), PostgreSQL di
+port 5432. Konfigurasi produk yang aktif dipilih lewat `PRODUCT_CONFIG` pada
+berkas `.env`, misalnya `config/p1-dasar.json` atau
+`config/p3-lengkap.json`, lalu jalankan ulang `docker compose up`. Backend
+menolak konfigurasi yang melanggar grup OR, grup XOR, atau batasan
+lintas-pohon. Fitur inti dan fitur variabel menyusul di atas kerangka ini.
 
 ## Anggota Kelompok 7
 
@@ -49,4 +64,5 @@ migrasi dan seed bila ada, dan cara mengganti konfigurasi produk.
 
 - [Model fitur](docs/model-fitur.md) — pohon fitur notasi FODA, grup OR/XOR,
   dan 5 batasan lintas-pohon.
-- SRS menyusul di folder `docs/`.
+- [SRS](docs/SRS.md) — kebutuhan, model domain, model variabilitas, dan
+  matriks keterlacakan.

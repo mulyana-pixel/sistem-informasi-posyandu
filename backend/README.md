@@ -1,6 +1,7 @@
 # Backend
 
-Belum dibangun. Stack backend menunggu keputusan kelompok.
+Kerangka awal sudah berjalan. Backend memakai Go dan menyediakan REST API JSON di bawah
+`/api` untuk frontend Next.js, dengan basis data PostgreSQL.
 
 Rencana strukturnya mengikuti model fitur:
 
