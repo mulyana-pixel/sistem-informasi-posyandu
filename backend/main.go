@@ -146,6 +146,17 @@ func main() {
 		mux.Handle("GET /api/referrals", jagaFitur(konf.Fitur.RujukanKePuskesmas, layanan.DaftarRujukan))
 		mux.Handle("POST /api/referrals", jagaFitur(konf.Fitur.RujukanKePuskesmas, layanan.BuatRujukan))
 		// Status tindak lanjut rujukan diubah bidan/admin (FR-RUJUK-02).
+		// Portal Ibu dan Konfirmasi Kehadiran (fitur variabel):
+		// hanya peran IBU, dan hanya data anaknya sendiri.
+		portal := core.HandlerPortal{Simpan: core.PenyimpanPortalDB(pool)}
+		jagaPortal := func(aktif bool, h http.HandlerFunc) http.Handler {
+			return core.WajibFitur(aktif)(
+				core.WajibLogin(secret)(
+					core.WajibPeran(core.PeranIbu)(h)))
+		}
+		mux.Handle("GET /api/portal/me", jagaPortal(konf.Fitur.PortalIbu, portal.PortalSaya))
+		mux.Handle("PUT /api/portal/activities/{id}/confirmation",
+			jagaPortal(konf.Fitur.KonfirmasiKehadiran, portal.Konfirmasi))
 		mux.Handle("PATCH /api/referrals/{id}",
 			core.WajibFitur(konf.Fitur.RujukanKePuskesmas)(
 				core.WajibLogin(secret)(

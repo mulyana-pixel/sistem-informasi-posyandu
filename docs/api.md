@@ -49,6 +49,10 @@ Endpoint laporan hanya untuk peran KADER dan BIDAN_ADMIN.
 
 Endpoint layanan tambahan hanya untuk peran KADER dan BIDAN_ADMIN, kecuali
 membaca materi penyuluhan yang juga boleh peran IBU.
+| `GET /api/portal/me` | Jadwal berikutnya dan data anak milik ibu yang login; hanya bila Portal Ibu aktif (FR-PORTAL-01) |
+| `PUT /api/portal/activities/{id}/confirmation` | Ibu menyatakan berencana hadir atau batal, isi `childId` dan `status`; hanya bila Konfirmasi Kehadiran aktif (FR-KONF-01, FR-KONF-02) |
+
+Endpoint portal hanya untuk peran IBU dan hanya menyentuh anaknya sendiri.
 
 Route selain `/health`, `/api/config`, dan login wajib membawa token.
 Peran yang tidak diizinkan dijawab 403, fitur yang tidak aktif pada
