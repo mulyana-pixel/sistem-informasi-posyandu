@@ -37,6 +37,18 @@ Endpoint kunjungan dan penimbangan hanya untuk peran KADER dan BIDAN_ADMIN.
 | `GET /api/reports/activities.csv` | Unduh rekap laporan sebagai CSV; hanya ada bila Ekspor Laporan aktif (FR-LAP-03) |
 
 Endpoint laporan hanya untuk peran KADER dan BIDAN_ADMIN.
+| `GET /api/immunizations` | Daftar imunisasi, saring per balita dengan `?childId=`; hanya bila Imunisasi aktif (FR-IMUN-02) |
+| `POST /api/immunizations` | Catat imunisasi, isi `childId`, `vaccine`, `dose`, `givenAt` (FR-IMUN-01) |
+| `GET /api/supplements` | Daftar pemberian vitamin/PMT, saring `?childId=`; hanya bila Vitamin dan PMT aktif (FR-VIT-02) |
+| `POST /api/supplements` | Catat vitamin/PMT, isi `childId`, `type`, `item`, `givenAt` (FR-VIT-01) |
+| `GET /api/counseling-materials` | Daftar materi penyuluhan, boleh dibaca ibu; hanya bila Penyuluhan aktif (FR-SULUH-02) |
+| `POST /api/counseling-materials` | Tambah materi, isi `title`, `summary`, `activityId` bila terkait kegiatan (FR-SULUH-01) |
+| `GET /api/referrals` | Daftar rujukan, saring `?childId=`; hanya bila Rujukan ke Puskesmas aktif |
+| `POST /api/referrals` | Catat rujukan, isi `childId`, `reason`, `destination` (bawaan Puskesmas) (FR-RUJUK-01) |
+| `PATCH /api/referrals/{id}` | Ubah status rujukan, isi `status`; hanya BIDAN_ADMIN (FR-RUJUK-02) |
+
+Endpoint layanan tambahan hanya untuk peran KADER dan BIDAN_ADMIN, kecuali
+membaca materi penyuluhan yang juga boleh peran IBU.
 
 Route selain `/health`, `/api/config`, dan login wajib membawa token.
 Peran yang tidak diizinkan dijawab 403, fitur yang tidak aktif pada

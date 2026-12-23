@@ -125,6 +125,32 @@ func main() {
 		mux.Handle("GET /api/reports/activities", jagaData(laporan.DaftarLaporan))
 		mux.Handle("GET /api/reports/activities.csv",
 			core.WajibFitur(konf.Fitur.EksporLaporan)(jagaData(laporan.UnduhCSV)))
+
+		// Layanan tambahan (fitur variabel): endpoint hanya ada bila
+		// fiturnya dipilih pada konfigurasi produk.
+		layanan := core.HandlerLayanan{Simpan: core.PenyimpanLayananDB(pool)}
+		jagaFitur := func(aktif bool, h http.HandlerFunc) http.Handler {
+			return core.WajibFitur(aktif)(jagaData(h))
+		}
+		mux.Handle("GET /api/immunizations", jagaFitur(konf.Fitur.Imunisasi, layanan.DaftarImunisasi))
+		mux.Handle("POST /api/immunizations", jagaFitur(konf.Fitur.Imunisasi, layanan.BuatImunisasi))
+		mux.Handle("GET /api/supplements", jagaFitur(konf.Fitur.VitaminDanPMT, layanan.DaftarVitaminPMT))
+		mux.Handle("POST /api/supplements", jagaFitur(konf.Fitur.VitaminDanPMT, layanan.BuatVitaminPMT))
+		mux.Handle("POST /api/counseling-materials", jagaFitur(konf.Fitur.Penyuluhan, layanan.BuatMateri))
+		// Materi penyuluhan juga boleh dibaca ibu (FR-SULUH-02).
+		mux.Handle("GET /api/counseling-materials",
+			core.WajibFitur(konf.Fitur.Penyuluhan)(
+				core.WajibLogin(secret)(
+					core.WajibPeran(core.PeranKader, core.PeranBidanAdmin, core.PeranIbu)(
+						http.HandlerFunc(layanan.DaftarMateri)))))
+		mux.Handle("GET /api/referrals", jagaFitur(konf.Fitur.RujukanKePuskesmas, layanan.DaftarRujukan))
+		mux.Handle("POST /api/referrals", jagaFitur(konf.Fitur.RujukanKePuskesmas, layanan.BuatRujukan))
+		// Status tindak lanjut rujukan diubah bidan/admin (FR-RUJUK-02).
+		mux.Handle("PATCH /api/referrals/{id}",
+			core.WajibFitur(konf.Fitur.RujukanKePuskesmas)(
+				core.WajibLogin(secret)(
+					core.WajibPeran(core.PeranBidanAdmin)(
+						http.HandlerFunc(layanan.UbahStatusRujukan)))))
 	}
 	// Contoh route fitur variabel: hanya ada bila Portal Ibu dipilih pada
 	// konfigurasi produk, dan hanya untuk peran IBU.
