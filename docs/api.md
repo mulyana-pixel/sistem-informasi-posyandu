@@ -22,6 +22,12 @@ Sudah berjalan pada kerangka awal:
 | `GET /api/children/{id}` | Detail balita beserta riwayat penimbangan `measurements` (FR-DATA-02) |
 
 Endpoint data ibu dan balita hanya untuk peran KADER dan BIDAN_ADMIN.
+| `GET /api/activities` | Daftar jadwal kegiatan urut tanggal, saring per bulan dengan `?month=YYYY-MM`; tiap kegiatan berisi `status` Selesai atau Akan datang (FR-JADWAL-01, FR-JADWAL-03) |
+| `POST /api/activities` | Buat jadwal, isi `title`, `date` (YYYY-MM-DD), `startTime` dan `endTime` (HH:MM), `location` |
+| `PUT /api/activities/{id}` | Ubah jadwal kegiatan |
+| `GET /api/activities/next` | Satu kegiatan terdekat yang belum lewat untuk dashboard, `activity` bernilai null bila tidak ada (FR-JADWAL-02) |
+
+Endpoint jadwal kegiatan hanya untuk peran KADER dan BIDAN_ADMIN.
 
 Route selain `/health`, `/api/config`, dan login wajib membawa token.
 Peran yang tidak diizinkan dijawab 403, fitur yang tidak aktif pada

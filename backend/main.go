@@ -102,6 +102,14 @@ func main() {
 		mux.Handle("POST /api/children", jagaData(data.BuatBalita))
 		mux.Handle("PUT /api/children/{id}", jagaData(data.UbahBalita))
 		mux.Handle("GET /api/children/{id}", jagaData(data.DetailBalita))
+
+		// Jadwal kegiatan (FR-JADWAL-01 sampai 03): fitur inti, hanya
+		// kader dan bidan/admin.
+		jadwal := core.HandlerJadwal{Simpan: core.PenyimpanJadwalDB(pool)}
+		mux.Handle("GET /api/activities", jagaData(jadwal.DaftarKegiatan))
+		mux.Handle("POST /api/activities", jagaData(jadwal.BuatKegiatan))
+		mux.Handle("PUT /api/activities/{id}", jagaData(jadwal.UbahKegiatan))
+		mux.Handle("GET /api/activities/next", jagaData(jadwal.KegiatanBerikutnya))
 	}
 	// Contoh route fitur variabel: hanya ada bila Portal Ibu dipilih pada
 	// konfigurasi produk, dan hanya untuk peran IBU.
