@@ -110,6 +110,14 @@ func main() {
 		mux.Handle("POST /api/activities", jagaData(jadwal.BuatKegiatan))
 		mux.Handle("PUT /api/activities/{id}", jagaData(jadwal.UbahKegiatan))
 		mux.Handle("GET /api/activities/next", jagaData(jadwal.KegiatanBerikutnya))
+
+		// Kunjungan dan penimbangan (FR-KUNJ-01, FR-KUNJ-02,
+		// FR-TIMBANG-01, FR-TIMBANG-02): fitur inti, hanya kader
+		// dan bidan/admin.
+		kunjungan := core.HandlerKunjungan{Simpan: core.PenyimpanKunjunganDB(pool)}
+		mux.Handle("GET /api/activities/{id}/visits", jagaData(kunjungan.DaftarKunjungan))
+		mux.Handle("POST /api/activities/{id}/check-ins", jagaData(kunjungan.CheckIn))
+		mux.Handle("POST /api/visits/{id}/measurement", jagaData(kunjungan.CatatPenimbangan))
 	}
 	// Contoh route fitur variabel: hanya ada bila Portal Ibu dipilih pada
 	// konfigurasi produk, dan hanya untuk peran IBU.

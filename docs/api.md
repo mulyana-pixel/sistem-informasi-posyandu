@@ -28,6 +28,11 @@ Endpoint data ibu dan balita hanya untuk peran KADER dan BIDAN_ADMIN.
 | `GET /api/activities/next` | Satu kegiatan terdekat yang belum lewat untuk dashboard, `activity` bernilai null bila tidak ada (FR-JADWAL-02) |
 
 Endpoint jadwal kegiatan hanya untuk peran KADER dan BIDAN_ADMIN.
+| `GET /api/activities/{id}/visits` | Daftar kunjungan satu kegiatan beserta penimbangannya; kegiatan tidak ada dijawab 404 (FR-KUNJ-02, FR-TIMBANG-02) |
+| `POST /api/activities/{id}/check-ins` | Check-in balita, isi `childId`; balita yang sudah check-in dijawab 409 (FR-KUNJ-01) |
+| `POST /api/visits/{id}/measurement` | Catat atau koreksi penimbangan, isi `weightKg` dan `heightCm`, keduanya harus lebih besar dari nol (FR-TIMBANG-01) |
+
+Endpoint kunjungan dan penimbangan hanya untuk peran KADER dan BIDAN_ADMIN.
 
 Route selain `/health`, `/api/config`, dan login wajib membawa token.
 Peran yang tidak diizinkan dijawab 403, fitur yang tidak aktif pada
