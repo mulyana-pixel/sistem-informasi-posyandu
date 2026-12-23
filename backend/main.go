@@ -148,7 +148,24 @@ func main() {
 		// Status tindak lanjut rujukan diubah bidan/admin (FR-RUJUK-02).
 		// Portal Ibu dan Konfirmasi Kehadiran (fitur variabel):
 		// hanya peran IBU, dan hanya data anaknya sendiri.
-		portal := core.HandlerPortal{Simpan: core.PenyimpanPortalDB(pool)}
+		portal := core.HandlerPortal{
+			Simpan:          core.PenyimpanPortalDB(pool),
+			Layanan:         core.PenyimpanLayananDB(pool),
+			ImunisasiAktif:  konf.Fitur.Imunisasi,
+			PenyuluhanAktif: konf.Fitur.Penyuluhan,
+		}
+		// Kelola akun pengguna (FR-AUTH-02) khusus bidan/admin, dan
+		// buatkan akun Portal Ibu (FR-DATA-04) oleh kader/bidan.
+		pengguna := core.HandlerPengguna{Simpan: core.PenyimpanPenggunaDB(pool)}
+		jagaAdmin := func(h http.HandlerFunc) http.Handler {
+			return core.WajibLogin(secret)(
+				core.WajibPeran(core.PeranBidanAdmin)(h))
+		}
+		mux.Handle("GET /api/users", jagaAdmin(pengguna.DaftarPengguna))
+		mux.Handle("POST /api/users", jagaAdmin(pengguna.BuatPengguna))
+		mux.Handle("PATCH /api/users/{id}", jagaAdmin(pengguna.UbahPengguna))
+		mux.Handle("POST /api/mothers/{id}/portal-account",
+			jagaFitur(konf.Fitur.PortalIbu, pengguna.BuatAkunPortalIbu))
 		jagaPortal := func(aktif bool, h http.HandlerFunc) http.Handler {
 			return core.WajibFitur(aktif)(
 				core.WajibLogin(secret)(

@@ -60,3 +60,11 @@ Endpoint portal hanya untuk peran IBU dan hanya menyentuh anaknya sendiri.
 Route selain `/health`, `/api/config`, dan login wajib membawa token.
 Peran yang tidak diizinkan dijawab 403, fitur yang tidak aktif pada
 konfigurasi produk dijawab 404.
+| `GET /api/users` | Daftar akun pengguna; hanya BIDAN_ADMIN (FR-AUTH-02) |
+| `POST /api/users` | Buat akun kader/bidan, isi `name`, `username`, `password`, `roles`; hanya BIDAN_ADMIN (FR-AUTH-02) |
+| `PATCH /api/users/{id}` | Ubah nama atau nonaktifkan/aktifkan akun, isi `name` dan/atau `active`; hanya BIDAN_ADMIN (FR-AUTH-02) |
+| `POST /api/mothers/{id}/portal-account` | Buatkan akun Portal Ibu untuk ibu bernomor HP, isi `username` dan `password`; hanya bila Portal Ibu aktif (FR-DATA-04) |
+
+Nomor HP pada daftar pengingat ditampilkan tersamar; tautan WhatsApp/SMS-nya
+tetap memakai nomor asli (FR-DATA-03). Portal Ibu menyertakan riwayat
+imunisasi dan materi penyuluhan bila fitur itu aktif (FR-PORTAL-02).

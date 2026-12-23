@@ -124,6 +124,9 @@ func (d penyimpanRingkasanDB) Pengingat(ctx context.Context, posyanduID, kegiata
 			p.MotherName, k.Title, k.Date, k.StartTime, k.Location, p.Children)
 		if p.Phone != "" {
 			p.Link = tautanPengingat(kanal, p.Phone, p.Message)
+			// Nomor ditampilkan tersamar (FR-DATA-03); tautan tetap
+			// memakai nomor asli supaya bisa dikirim kader.
+			p.Phone = samarkanNomor(p.Phone)
 		}
 		daftar = append(daftar, p)
 	}
@@ -262,4 +265,13 @@ func (h HandlerRingkasan) DashboardPuskesmas(w http.ResponseWriter, r *http.Requ
 		return
 	}
 	tulisJSONData(w, http.StatusOK, map[string]any{"activities": daftar})
+}
+
+// samarkanNomor menyembunyikan bagian tengah nomor HP, menyisakan
+// 4 digit awal dan 3 digit akhir.
+func samarkanNomor(nomor string) string {
+	if len(nomor) <= 7 {
+		return nomor
+	}
+	return nomor[:4] + strings.Repeat("*", len(nomor)-7) + nomor[len(nomor)-3:]
 }

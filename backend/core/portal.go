@@ -26,9 +26,11 @@ type AnakPortal struct {
 }
 
 type PortalSaya struct {
-	MotherName   string       `json:"motherName"`
-	NextActivity *Kegiatan    `json:"nextActivity"`
-	Children     []AnakPortal `json:"children"`
+	MotherName    string             `json:"motherName"`
+	NextActivity  *Kegiatan          `json:"nextActivity"`
+	Children      []AnakPortal       `json:"children"`
+	Immunizations []Imunisasi        `json:"immunizations,omitempty"`
+	Materials     []MateriPenyuluhan `json:"materials,omitempty"`
 }
 
 // PenyimpanPortal memisahkan handler dari database supaya bisa
@@ -129,8 +131,15 @@ func (d penyimpanPortalDB) Konfirmasi(ctx context.Context, ibuID, kegiatanID, ba
 	return nil
 }
 
-// HandlerPortal memegang penyimpan portal ibu.
-type HandlerPortal struct{ Simpan PenyimpanPortal }
+// HandlerPortal memegang penyimpan portal ibu. Layanan dipakai
+// untuk riwayat imunisasi dan materi penyuluhan anak sendiri
+// (FR-PORTAL-02) bila fitur itu aktif.
+type HandlerPortal struct {
+	Simpan          PenyimpanPortal
+	Layanan         PenyimpanLayanan
+	ImunisasiAktif  bool
+	PenyuluhanAktif bool
+}
 
 func ibuIDDari(w http.ResponseWriter, r *http.Request) (int64, bool) {
 	p := PenggunaDariKonteks(r.Context())
@@ -157,6 +166,20 @@ func (h HandlerPortal) PortalSaya(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		tulisGalat(w, http.StatusInternalServerError, "database tidak bisa dihubungi")
 		return
+	}
+	if h.Layanan != nil && h.ImunisasiAktif {
+		portal.Immunizations = []Imunisasi{}
+		for _, anak := range portal.Children {
+			daftar, err := h.Layanan.DaftarImunisasi(r.Context(), anak.ID)
+			if err == nil {
+				portal.Immunizations = append(portal.Immunizations, daftar...)
+			}
+		}
+	}
+	if h.Layanan != nil && h.PenyuluhanAktif {
+		if daftar, err := h.Layanan.DaftarMateri(r.Context()); err == nil {
+			portal.Materials = daftar
+		}
 	}
 	tulisJSONData(w, http.StatusOK, map[string]any{"portal": portal})
 }
