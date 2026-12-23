@@ -17,7 +17,7 @@ const LABEL_PERAN = {
 
 function grupMenu(fitur = {}) {
   const pelayanan = [
-    { label: 'Kunjungan & Penimbangan' },
+    { label: 'Kunjungan & Penimbangan', href: '/kunjungan' },
   ];
   if (fitur.imunisasi) pelayanan.push({ label: 'Imunisasi' });
   if (fitur.vitaminDanPmt) pelayanan.push({ label: 'Vitamin / PMT' });
@@ -160,11 +160,17 @@ export default function DashboardKader({ namaProduk, fitur = {}, ringkasan = {} 
           {menu.map((grup) => (
             <div className="menu-grup" key={grup.judul}>
               <span className="menu-grup-label">{grup.judul}</span>
-              {grup.item.map((item) => (
-                <span className="menu-item" key={item.label} title="Halaman belum tersedia">
-                  {item.label}
-                </span>
-              ))}
+              {grup.item.map((item) =>
+                item.href ? (
+                  <a className="menu-item" key={item.label} href={item.href}>
+                    {item.label}
+                  </a>
+                ) : (
+                  <span className="menu-item" key={item.label} title="Halaman belum tersedia">
+                    {item.label}
+                  </span>
+                ),
+              )}
             </div>
           ))}
         </nav>
