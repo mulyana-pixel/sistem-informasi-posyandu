@@ -157,6 +157,27 @@ func main() {
 		mux.Handle("GET /api/portal/me", jagaPortal(konf.Fitur.PortalIbu, portal.PortalSaya))
 		mux.Handle("PUT /api/portal/activities/{id}/confirmation",
 			jagaPortal(konf.Fitur.KonfirmasiKehadiran, portal.Konfirmasi))
+		// Pengingat, grafik pertumbuhan, dan dashboard Puskesmas
+		// (fitur variabel).
+		kanal := ""
+		if konf.Fitur.KanalPengingat != nil {
+			kanal = *konf.Fitur.KanalPengingat
+		}
+		ringkasan := core.HandlerRingkasan{
+			Simpan: core.PenyimpanRingkasanDB(pool), Kanal: kanal,
+		}
+		mux.Handle("GET /api/reminders",
+			jagaFitur(konf.Fitur.PengingatJadwal, ringkasan.Pengingat))
+		mux.Handle("GET /api/children/{id}/growth",
+			core.WajibFitur(konf.Fitur.GrafikPertumbuhan)(
+				core.WajibLogin(secret)(
+					core.WajibPeran(core.PeranKader, core.PeranBidanAdmin, core.PeranIbu)(
+						http.HandlerFunc(ringkasan.Pertumbuhan)))))
+		mux.Handle("GET /api/dashboard/puskesmas",
+			core.WajibFitur(konf.Fitur.DashboardPuskesmas)(
+				core.WajibLogin(secret)(
+					core.WajibPeran(core.PeranBidanAdmin)(
+						http.HandlerFunc(ringkasan.DashboardPuskesmas)))))
 		mux.Handle("PATCH /api/referrals/{id}",
 			core.WajibFitur(konf.Fitur.RujukanKePuskesmas)(
 				core.WajibLogin(secret)(

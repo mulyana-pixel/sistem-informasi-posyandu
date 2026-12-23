@@ -53,6 +53,9 @@ membaca materi penyuluhan yang juga boleh peran IBU.
 | `PUT /api/portal/activities/{id}/confirmation` | Ibu menyatakan berencana hadir atau batal, isi `childId` dan `status`; hanya bila Konfirmasi Kehadiran aktif (FR-KONF-01, FR-KONF-02) |
 
 Endpoint portal hanya untuk peran IBU dan hanya menyentuh anaknya sendiri.
+| `GET /api/reminders` | Daftar ibu yang perlu diingatkan untuk kegiatan berikutnya (atau `?activityId=`) beserta tautan WhatsApp/SMS siap kirim; hanya bila Pengingat Jadwal aktif (FR-INGAT-01 sampai FR-INGAT-03) |
+| `GET /api/children/{id}/growth` | Titik grafik berat dan tinggi balita; ibu hanya anaknya sendiri; hanya bila Grafik Pertumbuhan aktif (FR-GRAFIK-01) |
+| `GET /api/dashboard/puskesmas` | Ringkasan kunjungan, imunisasi, dan rujukan per kegiatan; hanya BIDAN_ADMIN dan bila Dashboard Puskesmas aktif (FR-LAP-02) |
 
 Route selain `/health`, `/api/config`, dan login wajib membawa token.
 Peran yang tidak diizinkan dijawab 403, fitur yang tidak aktif pada
