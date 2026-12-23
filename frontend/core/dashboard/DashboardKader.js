@@ -34,7 +34,7 @@ function grupMenu(fitur = {}) {
     { judul: 'Komunikasi', item: komunikasi },
     {
       judul: 'Laporan',
-      item: [{ label: fitur.eksporLaporan ? 'Laporan & Ekspor' : 'Laporan' }],
+      item: [{ label: fitur.eksporLaporan ? 'Laporan & Ekspor' : 'Laporan', href: '/laporan' }],
     },
   ].filter((grup) => grup.item.length > 0);
 }
