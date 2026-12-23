@@ -1,6 +1,7 @@
 // Backend Sistem Informasi Posyandu: REST API Go di bawah /api.
-// Kerangka awal: memuat dan memvalidasi konfigurasi produk (FR-CFG-01),
-// lalu menyediakan GET /health dan GET /api/config (FR-CFG-02).
+// Memuat dan memvalidasi konfigurasi produk (FR-CFG-01), menyediakan
+// GET /health dan GET /api/config (FR-CFG-02), serta login dan
+// pemeriksaan peran (FR-AUTH-01).
 package main
 
 import (
@@ -66,6 +67,36 @@ func main() {
 		}
 		tulisJSON(w, http.StatusOK, isi)
 	})
+	// Rahasia penanda tangan token login. Di deploy wajib diisi lewat
+	// AUTH_SECRET; nilai bawaan ini hanya untuk menjalankan lokal.
+	secret := os.Getenv("AUTH_SECRET")
+	if secret == "" {
+		secret = "rahasia-lokal-ganti-di-deploy"
+		log.Printf("AUTH_SECRET tidak diatur, memakai rahasia lokal")
+	}
+	if pool != nil {
+		mux.Handle("POST /api/auth/login",
+			core.HandlerLogin(core.PencariPenggunaDB(pool), secret))
+	} else {
+		mux.HandleFunc("POST /api/auth/login", func(w http.ResponseWriter, r *http.Request) {
+			tulisJSON(w, http.StatusServiceUnavailable,
+				map[string]string{"error": "database tidak diatur, login tidak tersedia"})
+		})
+	}
+	mux.Handle("GET /api/auth/me", core.WajibLogin(secret)(core.HandlerSaya()))
+	// Contoh route fitur variabel: hanya ada bila Portal Ibu dipilih pada
+	// konfigurasi produk, dan hanya untuk peran IBU.
+	mux.Handle("GET /api/portal-ibu/profil",
+		core.WajibFitur(konf.Fitur.PortalIbu)(
+			core.WajibLogin(secret)(
+				core.WajibPeran(core.PeranIbu)(
+					http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+						p := core.PenggunaDariKonteks(r.Context())
+						tulisJSON(w, http.StatusOK, map[string]any{
+							"pengguna": p, "ibuId": p.IbuID,
+						})
+					})))))
+
 	mux.HandleFunc("GET /api/config", func(w http.ResponseWriter, r *http.Request) {
 		tulisJSON(w, http.StatusOK, map[string]any{
 			"namaProduk": konf.NamaProduk,

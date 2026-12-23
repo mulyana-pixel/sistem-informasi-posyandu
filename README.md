@@ -52,7 +52,7 @@ berkas `.env`, misalnya `config/p1-dasar.json` atau
 menolak konfigurasi yang melanggar grup OR, grup XOR, atau batasan
 lintas-pohon. Skema database dan data contoh sudah dibuat otomatis saat backend
 dinyalakan. Akun demo untuk pengembangan: `kader`, `bidan`, dan `ibu`,
-kata sandi semuanya `posyandu123` (login-nya dibuat pada tahap berikutnya).
+kata sandi semuanya `posyandu123`, login lewat `POST /api/auth/login`.
 Fitur inti dan fitur variabel menyusul di atas kerangka ini.
 
 ## Anggota Kelompok 7
