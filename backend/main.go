@@ -118,6 +118,13 @@ func main() {
 		mux.Handle("GET /api/activities/{id}/visits", jagaData(kunjungan.DaftarKunjungan))
 		mux.Handle("POST /api/activities/{id}/check-ins", jagaData(kunjungan.CheckIn))
 		mux.Handle("POST /api/visits/{id}/measurement", jagaData(kunjungan.CatatPenimbangan))
+
+		// Laporan dasar per kegiatan (FR-LAP-01): fitur inti, hanya
+		// kader dan bidan/admin. CSV mengikuti fitur Ekspor Laporan.
+		laporan := core.HandlerLaporan{Simpan: core.PenyimpanLaporanDB(pool)}
+		mux.Handle("GET /api/reports/activities", jagaData(laporan.DaftarLaporan))
+		mux.Handle("GET /api/reports/activities.csv",
+			core.WajibFitur(konf.Fitur.EksporLaporan)(jagaData(laporan.UnduhCSV)))
 	}
 	// Contoh route fitur variabel: hanya ada bila Portal Ibu dipilih pada
 	// konfigurasi produk, dan hanya untuk peran IBU.

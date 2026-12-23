@@ -33,6 +33,10 @@ Endpoint jadwal kegiatan hanya untuk peran KADER dan BIDAN_ADMIN.
 | `POST /api/visits/{id}/measurement` | Catat atau koreksi penimbangan, isi `weightKg` dan `heightCm`, keduanya harus lebih besar dari nol (FR-TIMBANG-01) |
 
 Endpoint kunjungan dan penimbangan hanya untuk peran KADER dan BIDAN_ADMIN.
+| `GET /api/reports/activities` | Laporan dasar per kegiatan: `checkedInCount`, `measuredCount`, dan `plannedCount` yang dihitung terpisah (FR-LAP-01) |
+| `GET /api/reports/activities.csv` | Unduh rekap laporan sebagai CSV; hanya ada bila Ekspor Laporan aktif (FR-LAP-03) |
+
+Endpoint laporan hanya untuk peran KADER dan BIDAN_ADMIN.
 
 Route selain `/health`, `/api/config`, dan login wajib membawa token.
 Peran yang tidak diizinkan dijawab 403, fitur yang tidak aktif pada
