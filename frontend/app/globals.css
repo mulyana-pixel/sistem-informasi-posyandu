@@ -92,3 +92,40 @@ span.menu-item { cursor: default; }
   .dashboard-main { padding: 20px 16px 32px; }
   .dashboard-grid { grid-template-columns: 1fr; }
 }
+
+/* Halaman Kunjungan & Penimbangan */
+.kunjungan-main { max-width: 1080px; padding: 28px 32px 40px; }
+.kunjungan-main .galat, .kunjungan-main .pesan-berhasil, .kunjungan-main .peringatan { margin: 0 0 16px; }
+.pesan-berhasil { color: #18553a; background: #e7f2ec; border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+.peringatan { color: #6b5310; background: #fdf3d7; border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+.kunjungan-aksi-kepala { display: flex; gap: 8px; flex-wrap: wrap; }
+.kunjungan-aksi-kepala .tombol { margin-top: 0; }
+.kunjungan-pilih { margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px; }
+.kunjungan-pilih label { font-size: 14px; font-weight: 600; }
+.kunjungan-pilih select { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid #cbd8d0; border-radius: 8px; background: #fff; color: inherit; max-width: 100%; }
+.kunjungan-detail, .kunjungan-kosong { margin: 0; }
+.kunjungan-kepala-daftar { flex-wrap: wrap; gap: 10px; }
+.kunjungan-cari { font: inherit; font-size: 16px; padding: 9px 12px; border: 1px solid #cbd8d0; border-radius: 8px; min-width: min(280px, 100%); }
+.daftar-kunjungan { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; }
+.baris-kunjungan { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 0; border-top: 1px solid #eef2ef; }
+.baris-kunjungan:first-child { border-top: 0; }
+.baris-kunjungan-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.baris-kunjungan-info > span { color: #5b6a62; font-size: 13px; }
+.status-baris { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.lencana { border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
+.lencana-selesai { background: #e7f2ec; color: #18553a; }
+.lencana-belum { background: #f0f3f1; color: #5b6a62; }
+.lencana-rencana { background: #fdf3d7; color: #6b5310; }
+.lencana-menunggu { background: #fdf3d7; color: #6b5310; }
+.baris-kunjungan-aksi { flex: 0 0 auto; }
+.kunjungan-tombol { margin-top: 0; }
+.form-timbang { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; }
+.form-timbang label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+.form-timbang input { font: inherit; font-size: 16px; width: 110px; padding: 9px 10px; border: 1px solid #cbd8d0; border-radius: 8px; }
+@media (max-width: 700px) {
+  .kunjungan-main { padding: 20px 16px 32px; }
+  .baris-kunjungan { flex-direction: column; }
+  .baris-kunjungan-aksi, .form-timbang { width: 100%; }
+  .form-timbang label { flex: 1 1 120px; }
+  .form-timbang input { width: 100%; }
+}
