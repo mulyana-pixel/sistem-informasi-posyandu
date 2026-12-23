@@ -59,6 +59,9 @@ export default async function Halaman() {
         {kanal ? `, pengingat lewat ${kanal === 'whatsapp' ? 'WhatsApp' : 'SMS'}` : ''}.
         Fitur yang tidak aktif tidak ditampilkan.
       </p>
+      <p className="masuk-tautan">
+        <a href="/login">Masuk ke aplikasi</a>
+      </p>
       <nav>
         <span>Dashboard Kader</span>
         <span>Data Ibu &amp; Balita</span>
