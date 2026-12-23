@@ -84,6 +84,25 @@ func main() {
 		})
 	}
 	mux.Handle("GET /api/auth/me", core.WajibLogin(secret)(core.HandlerSaya()))
+	// Data ibu dan balita (FR-DATA-01, FR-DATA-02): fitur inti, hanya
+	// kader dan bidan/admin. Nomor HP mengikuti fitur Data Kontak Ibu.
+	if pool != nil {
+		data := core.HandlerData{
+			Simpan:      core.PenyimpanDataDB(pool),
+			KontakAktif: konf.Fitur.DataKontakIbu,
+		}
+		jagaData := func(h http.HandlerFunc) http.Handler {
+			return core.WajibLogin(secret)(
+				core.WajibPeran(core.PeranKader, core.PeranBidanAdmin)(h))
+		}
+		mux.Handle("GET /api/mothers", jagaData(data.DaftarIbu))
+		mux.Handle("POST /api/mothers", jagaData(data.BuatIbu))
+		mux.Handle("PUT /api/mothers/{id}", jagaData(data.UbahIbu))
+		mux.Handle("GET /api/children", jagaData(data.DaftarBalita))
+		mux.Handle("POST /api/children", jagaData(data.BuatBalita))
+		mux.Handle("PUT /api/children/{id}", jagaData(data.UbahBalita))
+		mux.Handle("GET /api/children/{id}", jagaData(data.DetailBalita))
+	}
 	// Contoh route fitur variabel: hanya ada bila Portal Ibu dipilih pada
 	// konfigurasi produk, dan hanya untuk peran IBU.
 	mux.Handle("GET /api/portal-ibu/profil",

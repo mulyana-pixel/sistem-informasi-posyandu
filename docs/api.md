@@ -13,6 +13,15 @@ Sudah berjalan pada kerangka awal:
 | `POST /api/auth/login` | Login username dan password, jawaban berisi token dan data pengguna (FR-AUTH-01) |
 | `GET /api/auth/me` | Pengguna yang sedang login, wajib header `Authorization: Bearer <token>` |
 | `GET /api/portal-ibu/profil` | Profil ibu yang login; hanya ada bila Portal Ibu aktif dan hanya peran IBU |
+| `GET /api/mothers` | Daftar ibu, cari dengan `?q=nama`; nomor HP hanya tampil bila Data Kontak Ibu aktif (FR-DATA-01, FR-DATA-03) |
+| `POST /api/mothers` | Tambah ibu, isi `name` dan `phone` bila Data Kontak Ibu aktif |
+| `PUT /api/mothers/{id}` | Ubah data ibu |
+| `GET /api/children` | Daftar balita beserta nama ibunya, cari dengan `?q=nama` |
+| `POST /api/children` | Tambah balita, isi `motherId`, `name`, `birthDate` (YYYY-MM-DD), `sex` (`LAKI_LAKI`/`PEREMPUAN`) |
+| `PUT /api/children/{id}` | Ubah data balita |
+| `GET /api/children/{id}` | Detail balita beserta riwayat penimbangan `measurements` (FR-DATA-02) |
+
+Endpoint data ibu dan balita hanya untuk peran KADER dan BIDAN_ADMIN.
 
 Route selain `/health`, `/api/config`, dan login wajib membawa token.
 Peran yang tidak diizinkan dijawab 403, fitur yang tidak aktif pada
