@@ -143,3 +143,16 @@ span.menu-item { cursor: default; }
   .laporan-aksi-kepala, .laporan-saring { display: none; }
   .laporan-main { padding: 0; }
 }
+
+/* Halaman Layanan Tambahan (imunisasi, vitamin/PMT, penyuluhan) */
+.layanan-panel { margin-bottom: 16px; }
+.layanan-panel .peringatan { margin: 0; }
+.layanan-saring { min-width: 0; }
+.layanan-form { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.layanan-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; flex: 1 1 180px; }
+.layanan-form input, .layanan-form select { font: inherit; font-size: 16px; font-weight: 400; width: 100%; padding: 9px 10px; border: 1px solid #cbd8d0; border-radius: 8px; background: #fff; color: inherit; }
+.layanan-form input:focus, .layanan-form select:focus { outline: 2px solid #7fb79a; outline-offset: 1px; border-color: #7fb79a; }
+@media (max-width: 700px) {
+  .layanan-form label { flex-basis: 100%; }
+  .layanan-form .tombol { width: 100%; }
+}

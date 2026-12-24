@@ -19,9 +19,9 @@ function grupMenu(fitur = {}) {
   const pelayanan = [
     { label: 'Kunjungan & Penimbangan', href: '/kunjungan' },
   ];
-  if (fitur.imunisasi) pelayanan.push({ label: 'Imunisasi' });
-  if (fitur.vitaminDanPmt) pelayanan.push({ label: 'Vitamin / PMT' });
-  if (fitur.penyuluhan) pelayanan.push({ label: 'Penyuluhan' });
+  if (fitur.imunisasi) pelayanan.push({ label: 'Imunisasi', href: '/layanan#imunisasi' });
+  if (fitur.vitaminDanPmt) pelayanan.push({ label: 'Vitamin / PMT', href: '/layanan#vitamin-pmt' });
+  if (fitur.penyuluhan) pelayanan.push({ label: 'Penyuluhan', href: '/layanan#penyuluhan' });
   if (fitur.rujukanKePuskesmas) pelayanan.push({ label: 'Rujukan' });
 
   const komunikasi = [];
