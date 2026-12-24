@@ -6,16 +6,16 @@
 // (FR-KONF-03). Bila fitur Ekspor Laporan aktif, rekap dapat diunduh
 // sebagai CSV dan dicetak/disimpan sebagai PDF (FR-LAP-03).
 //
-// Endpoint laporan mengikuti rencana SRS bagian 7.2 dan masih dikerjakan
-// pada issue backend #20:
+// Endpoint backend (backend/core/laporan.go, fitur inti untuk kader
+// dan bidan/admin; CSV mengikuti fitur Ekspor Laporan):
 //   GET /api/reports/activities     -> { reports: [...] }
 //   GET /api/reports/activities.csv -> berkas CSV (fitur Ekspor Laporan)
-// Tiap baris laporan diasumsikan berisi id kegiatan, judul, tanggal,
-// jumlah check-in resmi (checkedInCount), dan jumlah ditimbang
-// (measuredCount). Selama endpoint itu menjawab 404, layar ini
-// menampilkan daftar kegiatan dari GET /api/activities yang sudah
-// berjalan, dengan angka laporan ditandai belum tersedia, bukan nol
-// palsu.
+// Tiap baris laporan berisi activityId, title, date, location, status,
+// checkedInCount, measuredCount, dan plannedCount. Jawaban 404 di sini
+// berarti fiturnya tidak aktif untuk produk ini atau datanya tidak
+// ditemukan, bukan backend belum tersedia; dalam keadaan itu layar ini
+// menampilkan daftar kegiatan dari GET /api/activities dengan angka
+// laporan ditandai "—", bukan nol palsu.
 
 import { useEffect, useMemo, useState } from 'react';
 
@@ -60,8 +60,9 @@ export default function LaporanKegiatan({ namaProduk, fitur = {} }) {
   const [galat, setGalat] = useState('');
   const [pesan, setPesan] = useState('');
   const [baris, setBaris] = useState([]);
-  // null = belum diketahui, false = endpoint laporan menjawab 404.
-  const [backendLaporanSiap, setBackendLaporanSiap] = useState(null);
+  // null = belum diketahui, false = data laporan menjawab 404 (fitur
+  // tidak aktif atau data tidak ditemukan).
+  const [dataLaporanAda, setDataLaporanAda] = useState(null);
   const [memuat, setMemuat] = useState(false);
   const [bulan, setBulan] = useState('');
   const [mengunduh, setMengunduh] = useState(false);
@@ -96,7 +97,7 @@ export default function LaporanKegiatan({ namaProduk, fitur = {} }) {
         const laporan = await ambil('/api/reports/activities');
         if (batal) return;
         if (laporan.ok) {
-          setBackendLaporanSiap(true);
+          setDataLaporanAda(true);
           const daftar = laporan.data.reports || laporan.data.activities || laporan.data.laporan || [];
           setBaris(daftar.map(rapikanBaris));
           return;
@@ -105,9 +106,9 @@ export default function LaporanKegiatan({ namaProduk, fitur = {} }) {
           throw new Error(laporan.data.error || 'Laporan tidak bisa dimuat.');
         }
 
-        // Backend laporan belum ada: tampilkan kegiatan yang sudah
+        // Data laporan tidak ditemukan: tampilkan kegiatan yang sudah
         // tercatat, tanpa mengarang angka kehadiran.
-        setBackendLaporanSiap(false);
+        setDataLaporanAda(false);
         const kegiatan = await ambil('/api/activities');
         if (batal) return;
         if (!kegiatan.ok) {
@@ -156,7 +157,7 @@ export default function LaporanKegiatan({ namaProduk, fitur = {} }) {
       if (!res.ok) {
         setGalat(
           res.status === 404
-            ? 'Ekspor CSV belum tersedia dari backend (issue backend #20).'
+            ? 'Ekspor CSV tidak bisa diunduh: fitur Ekspor Laporan tidak aktif atau data tidak ditemukan.'
             : 'Ekspor CSV gagal. Coba lagi.',
         );
         return;
@@ -268,11 +269,11 @@ export default function LaporanKegiatan({ namaProduk, fitur = {} }) {
           {pesan}
         </p>
       )}
-      {backendLaporanSiap === false && (
+      {dataLaporanAda === false && (
         <p className="peringatan" role="status">
-          Backend laporan belum tersedia (issue backend #20), jadi jumlah check-in resmi dan
-          jumlah ditimbang belum bisa ditampilkan. Daftar kegiatan di bawah ini sudah diambil
-          langsung dari backend; angkanya akan terisi begitu endpoint laporan berjalan.
+          Fitur laporan tidak aktif atau data laporan tidak ditemukan, jadi jumlah check-in
+          resmi dan jumlah ditimbang belum bisa ditampilkan. Daftar kegiatan di bawah ini
+          sudah diambil langsung dari backend.
         </p>
       )}
 
@@ -283,16 +284,16 @@ export default function LaporanKegiatan({ namaProduk, fitur = {} }) {
         </div>
         <div className="ringkasan-card">
           <span>Total check-in resmi</span>
-          <strong>{backendLaporanSiap ? ringkasan.checkIn : '—'}</strong>
+          <strong>{dataLaporanAda ? ringkasan.checkIn : '—'}</strong>
         </div>
         <div className="ringkasan-card">
           <span>Total ditimbang</span>
-          <strong>{backendLaporanSiap ? ringkasan.ditimbang : '—'}</strong>
+          <strong>{dataLaporanAda ? ringkasan.ditimbang : '—'}</strong>
         </div>
         {fitur.konfirmasiKehadiran && (
           <div className="ringkasan-card">
             <span>Berencana hadir (tidak masuk laporan kehadiran)</span>
-            <strong>{backendLaporanSiap ? ringkasan.berencanaHadir : '—'}</strong>
+            <strong>{dataLaporanAda ? ringkasan.berencanaHadir : '—'}</strong>
           </div>
         )}
       </section>

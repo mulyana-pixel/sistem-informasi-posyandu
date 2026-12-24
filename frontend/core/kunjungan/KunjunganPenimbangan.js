@@ -3,17 +3,20 @@
 // Layar Kunjungan dan Penimbangan untuk kader (FR-KUNJ-01, FR-KUNJ-02,
 // FR-KUNJ-03, FR-TIMBANG-01, FR-TIMBANG-02).
 //
-// Endpoint yang sudah berjalan: GET /api/activities dan GET /api/children.
-// Endpoint kunjungan mengikuti rencana SRS bagian 7.2 dan masih dikerjakan
-// pada issue backend #15:
+// Endpoint backend (backend/core/kunjungan.go, fitur inti untuk kader
+// dan bidan/admin):
 //   GET  /api/activities/{id}/visits     -> { visits: [...] }
 //   POST /api/activities/{id}/check-ins  -> isi { childId }
 //   POST /api/visits/{id}/measurement    -> isi { weightKg, heightCm }
-// Tiap kunjungan diasumsikan berisi childId, id kunjungan (id atau visitId),
-// status check-in, dan penimbangan (measurement.weightKg/heightCm atau
-// weightKg/heightCm langsung). Selama endpoint itu menjawab 404, layar ini
-// menampilkan daftar kegiatan dan balita apa adanya, memberi tahu bahwa
-// backend kunjungan belum tersedia, dan tidak mengisi status palsu.
+// Tiap kunjungan berisi id, childId, checkedIn, dan penimbangan
+// (measurement.weightKg/heightCm) bila sudah ditimbang. Jawaban 404 di
+// sini berarti kegiatan, balita, atau kunjungan tidak ditemukan, bukan
+// backend belum tersedia.
+//
+// Jumlah berencana hadir tidak ada di data kunjungan; angka aslinya
+// diambil dari plannedCount pada GET /api/reports/activities
+// (backend/core/laporan.go, boleh diakses kader) untuk kegiatan yang
+// dipilih, dan ditampilkan terpisah dari kehadiran resmi (FR-KUNJ-03).
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
@@ -56,7 +59,6 @@ function rapikanKunjungan(mentah) {
     // Baris kunjungan yang ada berarti balita sudah check-in, kecuali
     // backend menyatakan sebaliknya secara eksplisit.
     sudahCheckIn: mentah.checkedIn ?? mentah.sudahCheckIn ?? true,
-    berencanaHadir: Boolean(mentah.plannedAttendance ?? mentah.berencanaHadir),
     beratKg: berat,
     tinggiCm: tinggi,
     sudahDitimbang: berat != null && tinggi != null,
@@ -73,33 +75,57 @@ export default function KunjunganPenimbangan({ namaProduk, fitur = {} }) {
   const [kegiatanId, setKegiatanId] = useState('');
   const [daftarBalita, setDaftarBalita] = useState([]);
   const [kunjunganPerBalita, setKunjunganPerBalita] = useState({});
-  // null = belum diketahui, false = endpoint kunjungan menjawab 404.
-  const [backendKunjunganSiap, setBackendKunjunganSiap] = useState(null);
+  // null = belum diketahui, false = data kunjungan menjawab 404
+  // (kegiatan tidak ditemukan).
+  const [dataKunjunganAda, setDataKunjunganAda] = useState(null);
+  // Jumlah berencana hadir kegiatan terpilih dari plannedCount laporan;
+  // null = belum diketahui, ditampilkan sebagai "—", bukan nol palsu.
+  const [jumlahBerencanaHadir, setJumlahBerencanaHadir] = useState(null);
   const [memuat, setMemuat] = useState(false);
   const [cari, setCari] = useState('');
   const [formTimbang, setFormTimbang] = useState({});
   const [memproses, setMemproses] = useState('');
 
-  const muatKunjungan = useCallback(async (idKegiatan) => {
-    if (!idKegiatan) return;
-    const hasil = await ambil(`/api/activities/${idKegiatan}/visits`);
-    if (hasil.status === 404) {
-      setBackendKunjunganSiap(false);
-      setKunjunganPerBalita({});
-      return;
-    }
-    if (!hasil.ok) {
-      setGalat(hasil.data.error || 'Daftar kunjungan tidak bisa dimuat.');
-      return;
-    }
-    setBackendKunjunganSiap(true);
-    const peta = {};
-    for (const mentah of hasil.data.visits || hasil.data.kunjungan || []) {
-      const k = rapikanKunjungan(mentah);
-      if (k.childId != null) peta[k.childId] = k;
-    }
-    setKunjunganPerBalita(peta);
-  }, []);
+  const muatKunjungan = useCallback(
+    async (idKegiatan) => {
+      if (!idKegiatan) return;
+      // Rencana hadir diambil dari laporan kegiatan yang sama; gagalnya
+      // laporan tidak menghalangi daftar kunjungan, angkanya jadi "—".
+      const [hasil, laporan] = await Promise.all([
+        ambil(`/api/activities/${idKegiatan}/visits`),
+        fitur.konfirmasiKehadiran
+          ? ambil('/api/reports/activities').catch(() => null)
+          : Promise.resolve(null),
+      ]);
+      if (laporan?.ok) {
+        const baris = (laporan.data.reports || []).find(
+          (r) => String(r.activityId) === String(idKegiatan),
+        );
+        setJumlahBerencanaHadir(
+          typeof baris?.plannedCount === 'number' ? baris.plannedCount : null,
+        );
+      } else {
+        setJumlahBerencanaHadir(null);
+      }
+      if (hasil.status === 404) {
+        setDataKunjunganAda(false);
+        setKunjunganPerBalita({});
+        return;
+      }
+      if (!hasil.ok) {
+        setGalat(hasil.data.error || 'Daftar kunjungan tidak bisa dimuat.');
+        return;
+      }
+      setDataKunjunganAda(true);
+      const peta = {};
+      for (const mentah of hasil.data.visits || hasil.data.kunjungan || []) {
+        const k = rapikanKunjungan(mentah);
+        if (k.childId != null) peta[k.childId] = k;
+      }
+      setKunjunganPerBalita(peta);
+    },
+    [fitur.konfirmasiKehadiran],
+  );
 
   // Periksa sesi, lalu muat kegiatan dan balita dari endpoint yang sudah ada.
   useEffect(() => {
@@ -184,9 +210,6 @@ export default function KunjunganPenimbangan({ namaProduk, fitur = {} }) {
       totalBalita: daftarBalita.length,
       sudahCheckIn: kunjungan.filter((k) => k.sudahCheckIn).length,
       sudahDitimbang: kunjungan.filter((k) => k.sudahDitimbang).length,
-      // Rencana hadir ditampilkan terpisah dan tidak dihitung sebagai
-      // kehadiran resmi (FR-KUNJ-03).
-      berencanaHadir: kunjungan.filter((k) => k.berencanaHadir && !k.sudahCheckIn).length,
     };
   }, [daftarBalita, kunjunganPerBalita]);
 
@@ -200,8 +223,8 @@ export default function KunjunganPenimbangan({ namaProduk, fitur = {} }) {
         body: JSON.stringify({ childId: balita.id }),
       });
       if (hasil.status === 404) {
-        setBackendKunjunganSiap(false);
-        setGalat('Backend kunjungan belum tersedia, check-in belum bisa dicatat.');
+        setDataKunjunganAda(false);
+        setGalat('Check-in belum bisa dicatat: kegiatan atau balita tidak ditemukan.');
         return;
       }
       if (!hasil.ok) {
@@ -229,7 +252,7 @@ export default function KunjunganPenimbangan({ namaProduk, fitur = {} }) {
       return;
     }
     if (!kunjungan?.id) {
-      setGalat(`Kunjungan ${balita.name} belum mempunyai nomor kunjungan dari backend.`);
+      setGalat(`Kunjungan ${balita.name} belum mempunyai nomor kunjungan.`);
       return;
     }
     setMemproses(`timbang-${balita.id}`);
@@ -239,8 +262,8 @@ export default function KunjunganPenimbangan({ namaProduk, fitur = {} }) {
         body: JSON.stringify({ weightKg: berat, heightCm: tinggi }),
       });
       if (hasil.status === 404) {
-        setBackendKunjunganSiap(false);
-        setGalat('Backend penimbangan belum tersedia, hasil timbang belum bisa dicatat.');
+        setDataKunjunganAda(false);
+        setGalat('Hasil timbang belum bisa dicatat: kunjungan tidak ditemukan.');
         return;
       }
       if (!hasil.ok) {
@@ -325,10 +348,10 @@ export default function KunjunganPenimbangan({ namaProduk, fitur = {} }) {
           {pesan}
         </p>
       )}
-      {backendKunjunganSiap === false && (
+      {dataKunjunganAda === false && (
         <p className="peringatan" role="status">
-          Backend kunjungan dan penimbangan belum tersedia (issue backend #15), jadi status
-          check-in dan penimbangan belum bisa ditampilkan atau dicatat. Daftar kegiatan dan
+          Data kunjungan kegiatan ini tidak ditemukan, jadi status check-in dan penimbangan
+          belum bisa ditampilkan atau dicatat. Coba pilih kegiatan lain; daftar kegiatan dan
           balita di bawah ini sudah diambil langsung dari backend.
         </p>
       )}
@@ -371,16 +394,16 @@ export default function KunjunganPenimbangan({ namaProduk, fitur = {} }) {
         </div>
         <div className="ringkasan-card">
           <span>Sudah check-in resmi</span>
-          <strong>{backendKunjunganSiap ? ringkasan.sudahCheckIn : '—'}</strong>
+          <strong>{dataKunjunganAda ? ringkasan.sudahCheckIn : '—'}</strong>
         </div>
         <div className="ringkasan-card">
           <span>Sudah ditimbang</span>
-          <strong>{backendKunjunganSiap ? ringkasan.sudahDitimbang : '—'}</strong>
+          <strong>{dataKunjunganAda ? ringkasan.sudahDitimbang : '—'}</strong>
         </div>
         {fitur.konfirmasiKehadiran && (
           <div className="ringkasan-card">
             <span>Berencana hadir (bukan kehadiran resmi)</span>
-            <strong>{backendKunjunganSiap ? ringkasan.berencanaHadir : '—'}</strong>
+            <strong>{jumlahBerencanaHadir ?? '—'}</strong>
           </div>
         )}
       </section>
@@ -424,8 +447,8 @@ export default function KunjunganPenimbangan({ namaProduk, fitur = {} }) {
                       {balita.sex === 'PEREMPUAN' ? 'Perempuan' : 'Laki-laki'}
                     </span>
                     <span className="status-baris">
-                      {backendKunjunganSiap === false ? (
-                        <span className="lencana lencana-menunggu">Menunggu backend kunjungan</span>
+                      {dataKunjunganAda === false ? (
+                        <span className="lencana lencana-menunggu">Data kunjungan tidak ditemukan</span>
                       ) : (
                         <>
                           <span
@@ -440,9 +463,6 @@ export default function KunjunganPenimbangan({ namaProduk, fitur = {} }) {
                               ? `Sudah ditimbang: ${kunjungan.beratKg} kg, ${kunjungan.tinggiCm} cm`
                               : 'Belum ditimbang'}
                           </span>
-                          {kunjungan?.berencanaHadir && !kunjungan?.sudahCheckIn && (
-                            <span className="lencana lencana-rencana">Berencana hadir</span>
-                          )}
                         </>
                       )}
                     </span>
@@ -453,7 +473,7 @@ export default function KunjunganPenimbangan({ namaProduk, fitur = {} }) {
                       <button
                         type="button"
                         className="tombol tombol-utama kunjungan-tombol"
-                        disabled={!backendKunjunganSiap || !kegiatanId || memproses !== ''}
+                        disabled={!dataKunjunganAda || !kegiatanId || memproses !== ''}
                         onClick={() => checkIn(balita)}
                       >
                         {memproses === `checkin-${balita.id}` ? 'Memproses…' : 'Check-in'}
