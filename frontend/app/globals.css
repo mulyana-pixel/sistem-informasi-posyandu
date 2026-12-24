@@ -156,3 +156,11 @@ span.menu-item { cursor: default; }
   .layanan-form label { flex-basis: 100%; }
   .layanan-form .tombol { width: 100%; }
 }
+
+/* Halaman Portal Ibu dan konfirmasi kehadiran */
+.portal-panel { margin-bottom: 16px; }
+.portal-panel .peringatan { margin: 0; }
+.portal-aksi { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 700px) {
+  .portal-aksi .tombol { width: 100%; }
+}

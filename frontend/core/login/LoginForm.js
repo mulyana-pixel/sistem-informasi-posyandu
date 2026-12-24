@@ -109,7 +109,9 @@ export default function LoginForm({ namaProduk, fitur = {} }) {
 
   if (pengguna) {
     const peranKader = (pengguna.roles || []).includes('KADER');
-    const tujuanLanjut = peranKader ? '/dashboard' : '/';
+    // Ibu diarahkan ke Portal Ibu bila fiturnya aktif (FR-PORTAL-01).
+    const peranIbu = (pengguna.roles || []).includes('IBU') && fitur.portalIbu;
+    const tujuanLanjut = peranKader ? '/dashboard' : peranIbu ? '/portal' : '/';
     return (
       <section className="login-card">
         <h1>Sistem Informasi Posyandu</h1>
@@ -137,7 +139,7 @@ export default function LoginForm({ namaProduk, fitur = {} }) {
         </dl>
         <div className="aksi-login">
           <a className="tombol tombol-utama" href={tujuanLanjut}>
-            {peranKader ? 'Buka Dashboard' : 'Buka Beranda'}
+            {peranKader ? 'Buka Dashboard' : peranIbu ? 'Buka Portal Ibu' : 'Buka Beranda'}
           </a>
           <button type="button" className="tombol tombol-kedua" onClick={keluar}>
             Keluar
