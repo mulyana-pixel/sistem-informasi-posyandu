@@ -22,9 +22,19 @@ lintas-pohon ada di [docs/model-fitur.md](docs/model-fitur.md).
 
 ## Tautan live
 
-Belum deploy. 2 konfigurasi live akan ditulis di sini beserta nama
-konfigurasinya sebelum penilaian, lengkap dengan akun demo tiap peran
-(kader, bidan/admin, dan ibu bila Portal Ibu aktif).
+| Konfigurasi | Tautan |
+|---|---|
+| Posyandu Dasar | https://posyandu-dasar.vercel.app |
+| Posyandu Lengkap | https://posyandu-lengkap.vercel.app |
+
+Frontend di Vercel, backend Go dan PostgreSQL di Railway. Akun demo,
+kata sandi semuanya `posyandu123`:
+
+| Peran | Username | Dasar | Lengkap |
+|---|---|---|---|
+| Kader | `kader` | ya | ya |
+| Bidan/Admin | `bidan` | ya | ya |
+| Ibu | `ibu` | tidak | ya, masuk Portal Ibu |
 
 ## Teknologi
 
