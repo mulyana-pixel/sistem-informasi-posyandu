@@ -63,6 +63,18 @@ export default function LoginForm({ namaProduk, fitur = {} }) {
     };
   }, []);
 
+  // Sesudah login (atau sesi lama masih berlaku) langsung masuk
+  // dashboard kader / Portal Ibu tanpa klik tambahan.
+  useEffect(() => {
+    if (!pengguna) return;
+    const peran = pengguna.roles || [];
+    if (peran.includes('KADER')) {
+      window.location.replace('/dashboard');
+    } else if (peran.includes('IBU') && fitur.portalIbu) {
+      window.location.replace('/portal');
+    }
+  }, [pengguna, fitur.portalIbu]);
+
   async function kirim(event) {
     event.preventDefault();
     setGalat('');
@@ -111,7 +123,7 @@ export default function LoginForm({ namaProduk, fitur = {} }) {
     const peranKader = (pengguna.roles || []).includes('KADER');
     // Ibu diarahkan ke Portal Ibu bila fiturnya aktif (FR-PORTAL-01).
     const peranIbu = (pengguna.roles || []).includes('IBU') && fitur.portalIbu;
-    const tujuanLanjut = peranKader ? '/dashboard' : peranIbu ? '/portal' : '/';
+    const tujuanLanjut = peranKader ? '/dashboard' : peranIbu ? '/portal' : '/data';
     return (
       <section className="login-card">
         <h1>Sistem Informasi Posyandu</h1>
@@ -139,7 +151,7 @@ export default function LoginForm({ namaProduk, fitur = {} }) {
         </dl>
         <div className="aksi-login">
           <a className="tombol tombol-utama" href={tujuanLanjut}>
-            {peranKader ? 'Buka Dashboard' : peranIbu ? 'Buka Portal Ibu' : 'Buka Beranda'}
+            {peranKader ? 'Buka Dashboard' : peranIbu ? 'Buka Portal Ibu' : 'Buka Data Ibu & Balita'}
           </a>
           <button type="button" className="tombol tombol-kedua" onClick={keluar}>
             Keluar
