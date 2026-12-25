@@ -91,9 +91,9 @@ export function grupMenu(fitur = {}) {
 
 export default function Kerangka({ namaProduk, fitur = {}, aktif = '', pengguna, onKeluar, children }) {
   const grup = grupMenu(fitur);
-  // Dropdown kelompok seperti Figma: semua terbuka, klik judul
-  // membuka/menutup; kelompok halaman aktif selalu terbuka awal.
-  const [tertutup, setTertutup] = useState({});
+  // Dropdown kelompok seperti Figma: semua tertutup awal, hanya
+  // kelompok yang diklik yang terbuka; membuka satu menutup yang lain.
+  const [terbukaGrup, setTerbukaGrup] = useState(null);
   const [hash, setHash] = useState('');
   useEffect(() => {
     const bacaHash = () => setHash(window.location.hash);
@@ -101,7 +101,7 @@ export default function Kerangka({ namaProduk, fitur = {}, aktif = '', pengguna,
     window.addEventListener('hashchange', bacaHash);
     return () => window.removeEventListener('hashchange', bacaHash);
   }, []);
-  const alihGrup = (judul) => setTertutup((s) => ({ ...s, [judul]: !s[judul] }));
+  const alihGrup = (judul) => setTerbukaGrup((s) => (s === judul ? null : judul));
   // Menu aktif: cocokkan hash dulu (mis. /layanan#vitamin-pmt) supaya
   // highlight tidak selalu jatuh ke submenu pertama di halaman yang sama.
   const semuaItem = grup.flatMap((g) => g.item);
@@ -118,7 +118,7 @@ export default function Kerangka({ namaProduk, fitur = {}, aktif = '', pengguna,
         <nav className="sidebar-menu" aria-label="Navigasi kader">
           {grup.map((g) => {
             const adaAktif = g.item.some((item) => aktif && item.href.split('#')[0] === aktif);
-            const terbuka = adaAktif ? !tertutup[g.judul] : !tertutup[g.judul];
+            const terbuka = terbukaGrup === g.judul;
             if (g.judul === 'Ruang Kerja') {
               return (
                 <div className="menu-grup menu-grup-utama" key={g.judul}>
