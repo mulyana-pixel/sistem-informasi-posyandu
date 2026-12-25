@@ -1,9 +1,9 @@
 'use client';
 
 // Tampilan Dashboard Kader (fitur inti). Memeriksa sesi lewat
-// GET /api/auth/me dengan token Bearer, lalu menampilkan menu sesuai
-// konfigurasi produk yang aktif. Data yang endpoint-nya belum tersedia
-// tidak diisi data palsu.
+// GET /api/auth/me dengan token Bearer, menampilkan menu sesuai
+// konfigurasi produk yang aktif, dan mengambil kegiatan berikutnya
+// dari GET /api/activities/next (FR-JADWAL-02).
 import { useEffect, useState } from 'react';
 
 const KUNCI_TOKEN = 'posyandu_token';
@@ -14,6 +14,13 @@ const LABEL_PERAN = {
   BIDAN_ADMIN: 'Bidan/Admin',
   IBU: 'Ibu',
 };
+
+function tanggalIndonesia(iso) {
+  if (!iso) return '-';
+  const t = new Date(`${iso}T00:00:00`);
+  if (Number.isNaN(t.getTime())) return iso;
+  return t.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+}
 
 function grupMenu(fitur = {}) {
   const pelayanan = [
@@ -29,7 +36,13 @@ function grupMenu(fitur = {}) {
   if (fitur.portalIbu) komunikasi.push({ label: 'Pratinjau Portal Ibu' });
 
   return [
-    { judul: 'Data', item: [{ label: 'Data Ibu & Balita' }] },
+    {
+      judul: 'Data',
+      item: [
+        { label: 'Data Ibu & Balita' },
+        { label: 'Jadwal Kegiatan', href: '/jadwal' },
+      ],
+    },
     { judul: 'Pelayanan', item: pelayanan },
     { judul: 'Komunikasi', item: komunikasi },
     {
@@ -43,6 +56,9 @@ export default function DashboardKader({ namaProduk, fitur = {}, ringkasan = {} 
   const [status, setStatus] = useState('memeriksa');
   const [pengguna, setPengguna] = useState(null);
   const [galat, setGalat] = useState('');
+  const [kegiatanBerikutnya, setKegiatanBerikutnya] = useState(null);
+  const [memuatKegiatan, setMemuatKegiatan] = useState(false);
+  const [galatKegiatan, setGalatKegiatan] = useState('');
 
   function keluar() {
     localStorage.removeItem(KUNCI_TOKEN);
@@ -97,6 +113,42 @@ export default function DashboardKader({ namaProduk, fitur = {}, ringkasan = {} 
       batal = true;
     };
   }, []);
+
+  // Kegiatan berikutnya untuk kartu dashboard (FR-JADWAL-02).
+  useEffect(() => {
+    if (status !== 'diizinkan') return;
+    const token = localStorage.getItem(KUNCI_TOKEN);
+    if (!token) return;
+    let batal = false;
+    (async () => {
+      setMemuatKegiatan(true);
+      setGalatKegiatan('');
+      try {
+        const res = await fetch('/api/activities/next', {
+          headers: { Authorization: `Bearer ${token}` },
+          cache: 'no-store',
+        });
+        const data = await res.json().catch(() => ({}));
+        if (batal) return;
+        if (!res.ok) {
+          setGalatKegiatan(data.error || 'Kegiatan berikutnya tidak bisa dimuat.');
+          setKegiatanBerikutnya(null);
+          return;
+        }
+        setKegiatanBerikutnya(data.activity || null);
+      } catch {
+        if (!batal) {
+          setGalatKegiatan('Kegiatan berikutnya tidak bisa dimuat.');
+          setKegiatanBerikutnya(null);
+        }
+      } finally {
+        if (!batal) setMemuatKegiatan(false);
+      }
+    })();
+    return () => {
+      batal = true;
+    };
+  }, [status]);
 
   if (status === 'memeriksa') {
     return (
@@ -210,9 +262,31 @@ export default function DashboardKader({ namaProduk, fitur = {}, ringkasan = {} 
             <div className="panel-kepala">
               <h2>Kegiatan berikutnya</h2>
             </div>
-            <div className="kosong">
-              <p>Data kegiatan belum tersedia dari backend.</p>
-            </div>
+            {memuatKegiatan ? (
+              <div className="kosong">
+                <p>Memuat kegiatan berikutnya…</p>
+              </div>
+            ) : galatKegiatan ? (
+              <div className="kosong">
+                <p>{galatKegiatan}</p>
+              </div>
+            ) : kegiatanBerikutnya ? (
+              <div className="kegiatan-berikutnya">
+                <strong>{kegiatanBerikutnya.title}</strong>
+                <span>{tanggalIndonesia(kegiatanBerikutnya.date)}</span>
+                <span>
+                  Pukul {kegiatanBerikutnya.startTime}–{kegiatanBerikutnya.endTime}
+                </span>
+                <span>{kegiatanBerikutnya.location || 'Tempat belum diisi'}</span>
+                <a className="tombol tombol-kedua" href="/jadwal">
+                  Lihat Jadwal Kegiatan
+                </a>
+              </div>
+            ) : (
+              <div className="kosong">
+                <p>Belum ada kegiatan mendatang.</p>
+              </div>
+            )}
           </article>
 
           {fitur.konfirmasiKehadiran && (
