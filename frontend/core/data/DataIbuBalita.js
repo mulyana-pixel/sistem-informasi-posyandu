@@ -19,6 +19,7 @@
 // (FR-DATA-03). Jawaban 404 pada endpoint fitur variabel berarti fiturnya
 // tidak aktif untuk produk ini atau datanya tidak ditemukan.
 
+import Kerangka from '../shared/Kerangka';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import GrafikPertumbuhan from '../../features/grafik-pertumbuhan/GrafikPertumbuhan';
 
@@ -546,7 +547,7 @@ export default function DataIbuBalita({ namaProduk, fitur = {} }) {
     .join(', ');
 
   return (
-    <main className="kunjungan-main data-main">
+    <Kerangka namaProduk={namaProduk} fitur={fitur} aktif="/data" pengguna={pengguna} onKeluar={keluar}>
       <header className="dashboard-header">
         <div>
           <h1>Data Ibu &amp; Balita</h1>
@@ -1091,6 +1092,6 @@ export default function DataIbuBalita({ namaProduk, fitur = {} }) {
           </div>
         )}
       </section>
-    </main>
+    </Kerangka>
   );
 }

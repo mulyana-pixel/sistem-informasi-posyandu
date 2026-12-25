@@ -193,6 +193,7 @@ export default function PortalIbu({ namaProduk, fitur = {} }) {
     return (
       <main className="login-page">
         <section className="login-card">
+          <p className="eyebrow">{namaProduk}</p>
           <h1>Portal Ibu</h1>
           <p className="sub">Memeriksa sesi…</p>
         </section>
@@ -227,7 +228,7 @@ export default function PortalIbu({ namaProduk, fitur = {} }) {
     daftarAnak.find((a) => String(a.id) === String(anakGrafikId)) || daftarAnak[0] || null;
 
   return (
-    <main className="kunjungan-main portal-main">
+    <main className="portal-main">
       <header className="dashboard-header">
         <div>
           <h1>Portal Ibu</h1>

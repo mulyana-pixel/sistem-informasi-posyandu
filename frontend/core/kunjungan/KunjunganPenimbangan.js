@@ -18,6 +18,7 @@
 // (backend/core/laporan.go, boleh diakses kader) untuk kegiatan yang
 // dipilih, dan ditampilkan terpisah dari kehadiran resmi (FR-KUNJ-03).
 
+import Kerangka from '../shared/Kerangka';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 const KUNCI_TOKEN = 'posyandu_token';
@@ -320,7 +321,7 @@ export default function KunjunganPenimbangan({ namaProduk, fitur = {} }) {
   }
 
   return (
-    <main className="kunjungan-main">
+    <Kerangka namaProduk={namaProduk} fitur={fitur} aktif="/kunjungan" pengguna={pengguna} onKeluar={keluar}>
       <header className="dashboard-header">
         <div>
           <h1>Kunjungan &amp; Penimbangan</h1>
@@ -535,6 +536,6 @@ export default function KunjunganPenimbangan({ namaProduk, fitur = {} }) {
           </ul>
         )}
       </section>
-    </main>
+    </Kerangka>
   );
 }

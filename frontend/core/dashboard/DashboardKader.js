@@ -5,6 +5,7 @@
 // konfigurasi produk yang aktif, dan mengambil kegiatan berikutnya
 // dari GET /api/activities/next (FR-JADWAL-02).
 import { useEffect, useState } from 'react';
+import Kerangka from '../shared/Kerangka';
 
 const KUNCI_TOKEN = 'posyandu_token';
 const KUNCI_PENGGUNA = 'posyandu_pengguna';
@@ -189,72 +190,39 @@ export default function DashboardKader({ namaProduk, fitur = {}, ringkasan = {} 
     );
   }
 
-  const menu = grupMenu(fitur);
-  const inisial = (pengguna?.name || '?').trim().charAt(0).toUpperCase();
 
   return (
-    <div className="dashboard-shell">
-      <aside className="sidebar">
-        <div className="sidebar-kepala">
-          <div>
-            <div className="sidebar-judul">Posyandu</div>
-            <div className="sidebar-produk">{namaProduk}</div>
-          </div>
-          <button type="button" className="tombol-keluar" onClick={keluar}>
-            Keluar
-          </button>
-        </div>
+    <Kerangka namaProduk={namaProduk} fitur={fitur} aktif="/dashboard" pengguna={pengguna} onKeluar={keluar}>
 
-        <nav className="sidebar-menu" aria-label="Navigasi kader">
-          <a className="menu-item aktif" href="/dashboard" aria-current="page">
-            Dashboard Kader
-          </a>
-          {menu.map((grup) => (
-            <div className="menu-grup" key={grup.judul}>
-              <span className="menu-grup-label">{grup.judul}</span>
-              {grup.item.map((item) =>
-                item.href ? (
-                  <a className="menu-item" key={item.label} href={item.href}>
-                    {item.label}
-                  </a>
-                ) : (
-                  <span className="menu-item" key={item.label} title="Halaman belum tersedia">
-                    {item.label}
-                  </span>
-                ),
-              )}
-            </div>
-          ))}
-        </nav>
-
-        <div className="sidebar-pengguna">
-          <span className="avatar" aria-hidden="true">
-            {inisial}
-          </span>
-          <div className="sidebar-pengguna-info">
-            <strong>{pengguna?.name}</strong>
-            <span>{(pengguna?.roles || []).map((r) => LABEL_PERAN[r] || r).join(', ')}</span>
-          </div>
-        </div>
-      </aside>
-
-      <main className="dashboard-main">
         <header className="dashboard-header">
           <div>
-            <h1>Dashboard Kader</h1>
-            <p className="sub">Selamat datang, {pengguna?.name}.</p>
+            <p className="eyebrow">Ruang Kerja / Dashboard</p>
+            <h1>Selamat datang, {pengguna?.name}</h1>
+            <p className="sub">Pantau kegiatan, kunjungan, dan layanan Posyandu Melati.</p>
           </div>
         </header>
 
         <section className="ringkasan-grid" aria-label="Ringkasan angka">
-          <div className="ringkasan-card">
+          <a className="ringkasan-card" href="/data">
             <span>Balita terdaftar</span>
             <strong>{ringkasan.jumlahBalita ?? '—'}</strong>
-          </div>
-          <div className="ringkasan-card">
+            <small>Lihat data ibu &amp; balita →</small>
+          </a>
+          <a className="ringkasan-card" href="/jadwal">
             <span>Kegiatan terjadwal</span>
             <strong>{ringkasan.jumlahKegiatan ?? '—'}</strong>
-          </div>
+            <small>Lihat jadwal kegiatan →</small>
+          </a>
+          <a className="ringkasan-card" href="/kunjungan">
+            <span>Kunjungan &amp; penimbangan</span>
+            <strong>Check-in</strong>
+            <small>Catat kunjungan balita →</small>
+          </a>
+          <a className="ringkasan-card" href="/laporan">
+            <span>Laporan</span>
+            <strong>Rekap</strong>
+            <small>{fitur.eksporLaporan ? 'Laporan & ekspor →' : 'Laporan dasar →'}</small>
+          </a>
         </section>
 
         <div className="dashboard-grid">
@@ -312,7 +280,24 @@ export default function DashboardKader({ namaProduk, fitur = {}, ringkasan = {} 
             <p>Data kunjungan belum tersedia dari backend.</p>
           </div>
         </article>
-      </main>
-    </div>
+
+        <section className="pintasan-grid" aria-label="Pintasan fitur">
+          <a className="pintasan" href="/data">Data Ibu &amp; Balita</a>
+          <a className="pintasan" href="/jadwal">Jadwal Kegiatan</a>
+          <a className="pintasan" href="/kunjungan">Kunjungan &amp; Penimbangan</a>
+          {fitur.imunisasi && <a className="pintasan" href="/layanan#imunisasi">Imunisasi</a>}
+          {fitur.vitaminDanPmt && <a className="pintasan" href="/layanan#vitamin-pmt">Vitamin / PMT</a>}
+          {fitur.penyuluhan && <a className="pintasan" href="/layanan#penyuluhan">Penyuluhan</a>}
+          {fitur.rujukanKePuskesmas && <a className="pintasan" href="/layanan">Rujukan</a>}
+          {fitur.grafikPertumbuhan && <a className="pintasan" href="/data">Grafik Pertumbuhan</a>}
+          {fitur.pengingatJadwal && (
+            <a className="pintasan" href="/jadwal">
+              {fitur.kanalPengingat === 'sms' ? 'Pengingat SMS' : 'Pengingat WhatsApp'}
+            </a>
+          )}
+          {fitur.portalIbu && <a className="pintasan" href="/portal">Pratinjau Portal Ibu</a>}
+          <a className="pintasan" href="/laporan">{fitur.eksporLaporan ? 'Laporan & Ekspor' : 'Laporan Dasar'}</a>
+        </section>
+    </Kerangka>
   );
 }

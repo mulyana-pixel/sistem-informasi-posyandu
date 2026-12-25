@@ -18,6 +18,7 @@
 // berarti fiturnya tidak aktif untuk produk ini atau datanya tidak
 // ditemukan, bukan backend belum tersedia.
 
+import Kerangka from '../shared/Kerangka';
 import { useCallback, useEffect, useState } from 'react';
 
 const KUNCI_TOKEN = 'posyandu_token';
@@ -359,7 +360,7 @@ export default function LayananTambahan({ namaProduk, fitur = {} }) {
   );
 
   return (
-    <main className="kunjungan-main layanan-main">
+    <Kerangka namaProduk={namaProduk} fitur={fitur} aktif="/layanan" pengguna={pengguna} onKeluar={keluar}>
       <header className="dashboard-header">
         <div>
           <h1>Imunisasi, Vitamin/PMT &amp; Penyuluhan</h1>
@@ -728,6 +729,6 @@ export default function LayananTambahan({ namaProduk, fitur = {} }) {
           )}
         </section>
       )}
-    </main>
+    </Kerangka>
   );
 }

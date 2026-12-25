@@ -1,0 +1,131 @@
+'use client';
+
+// Kerangka bersama semua halaman (bahasa visual Figma POSYANDU):
+// sidebar 240px, logo Posyandu, menu berkelompok yang semuanya tautan
+// aktif sesuai fitur konfigurasi produk. Menu fitur nonaktif tidak tampil.
+const LABEL_PERAN = { KADER: 'Kader', BIDAN_ADMIN: 'Bidan/Admin', IBU: 'Ibu' };
+
+const IKON = {
+  dashboard: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  data: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
+  jadwal: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+  kunjungan: 'M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 2h6v4H9zM9 12h6M9 16h4',
+  imunisasi: 'M18 2l4 4M17 7l3-3M8 21l-4-4 9.5-9.5a2.1 2.1 0 0 1 3 3L7 20l-3 1zM5 11l4 4',
+  vitamin: 'M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7zM8.5 8.5l7 7',
+  penyuluhan: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5',
+  rujukan: 'M22 12h-4l-3 9L9 3l-3 9H2',
+  pengingat: 'M22 2L11 13M22 2l-7 20-4-9-9-4z',
+  portal: 'M5 2h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 18h.01',
+  laporan: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 15l2 2 4-4',
+  grafik: 'M3 3v18h18M7 15l4-5 3 3 5-7',
+  keluar: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
+};
+
+export function Ikon({ nama, ukuran = 18 }) {
+  return (
+    <svg width={ukuran} height={ukuran} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="ikon">
+      <path d={IKON[nama] || IKON.dashboard} />
+    </svg>
+  );
+}
+
+export function LogoPosyandu({ terang = false }) {
+  return (
+    <span className="logo-posyandu">
+      <span className="logo-tanda" aria-hidden="true">
+        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.4"
+          strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 21c-4-3.2-7-6-7-10a7 7 0 0 1 14 0c0 4-3 6.8-7 10z" />
+          <path d="M8.5 12h2l1.2-2.4 1.8 4 1.2-1.6h1.8" />
+        </svg>
+      </span>
+      <span className={terang ? 'logo-teks logo-teks-terang' : 'logo-teks'}>
+        Posyandu
+        <small>Sistem Informasi</small>
+      </span>
+    </span>
+  );
+}
+
+export function grupMenu(fitur = {}) {
+  const pelayanan = [{ label: 'Kunjungan & Penimbangan', href: '/kunjungan', ikon: 'kunjungan' }];
+  if (fitur.imunisasi) pelayanan.push({ label: 'Imunisasi', href: '/layanan#imunisasi', ikon: 'imunisasi' });
+  if (fitur.vitaminDanPmt) pelayanan.push({ label: 'Vitamin / PMT', href: '/layanan#vitamin-pmt', ikon: 'vitamin' });
+  if (fitur.penyuluhan) pelayanan.push({ label: 'Penyuluhan', href: '/layanan#penyuluhan', ikon: 'penyuluhan' });
+  if (fitur.rujukanKePuskesmas) pelayanan.push({ label: 'Rujukan', href: '/layanan', ikon: 'rujukan' });
+  if (fitur.grafikPertumbuhan) pelayanan.push({ label: 'Grafik Pertumbuhan', href: '/data', ikon: 'grafik' });
+
+  const komunikasi = [];
+  if (fitur.pengingatJadwal) {
+    komunikasi.push({
+      label: fitur.kanalPengingat === 'sms' ? 'Pengingat SMS' : 'Pengingat WhatsApp',
+      href: '/jadwal', ikon: 'pengingat',
+    });
+  }
+  if (fitur.portalIbu) komunikasi.push({ label: 'Pratinjau Portal Ibu', href: '/portal', ikon: 'portal' });
+
+  const laporan = [{ label: 'Laporan Dasar', href: '/laporan', ikon: 'laporan' }];
+  if (fitur.dashboardPuskesmas) laporan.push({ label: 'Dashboard Puskesmas', href: '/laporan', ikon: 'grafik' });
+  if (fitur.eksporLaporan) laporan.push({ label: 'Ekspor Laporan', href: '/laporan', ikon: 'laporan' });
+
+  return [
+    { judul: 'Ruang Kerja', item: [{ label: 'Dashboard', href: '/dashboard', ikon: 'dashboard' }] },
+    {
+      judul: 'Data',
+      item: [
+        { label: 'Data Ibu & Balita', href: '/data', ikon: 'data' },
+        { label: 'Jadwal Kegiatan', href: '/jadwal', ikon: 'jadwal' },
+      ],
+    },
+    { judul: 'Pelayanan', item: pelayanan },
+    { judul: 'Komunikasi', item: komunikasi },
+    { judul: 'Laporan', item: laporan },
+  ].filter((grup) => grup.item.length > 0);
+}
+
+export default function Kerangka({ namaProduk, fitur = {}, aktif = '', pengguna, onKeluar, children }) {
+  let aktifTerpakai = false;
+  const inisial = (pengguna?.name || '?').trim().charAt(0).toUpperCase();
+  return (
+    <div className="dashboard-shell">
+      <aside className="sidebar">
+        <div className="sidebar-kepala">
+          <LogoPosyandu />
+          <div className="sidebar-produk">{namaProduk}</div>
+        </div>
+        <nav className="sidebar-menu" aria-label="Navigasi kader">
+          {grupMenu(fitur).map((grup) => (
+            <div className="menu-grup" key={grup.judul}>
+              <span className="menu-grup-label">{grup.judul}</span>
+              {grup.item.map((item) => {
+                const iniAktif = Boolean(aktif && !aktifTerpakai && item.href.split('#')[0] === aktif);
+                if (iniAktif) aktifTerpakai = true;
+                return (
+                  <a className={iniAktif ? 'menu-item aktif' : 'menu-item'} key={item.label}
+                    href={item.href} aria-current={iniAktif ? 'page' : undefined}>
+                    <Ikon nama={item.ikon} />
+                    {item.label}
+                  </a>
+                );
+              })}
+            </div>
+          ))}
+        </nav>
+        <div className="sidebar-pengguna">
+          <span className="avatar" aria-hidden="true">{inisial}</span>
+          <div className="sidebar-pengguna-info">
+            <strong>{pengguna?.name}</strong>
+            <span>{(pengguna?.roles || []).map((r) => LABEL_PERAN[r] || r).join(', ')}</span>
+          </div>
+          {onKeluar && (
+            <button type="button" className="tombol-keluar" onClick={onKeluar} aria-label="Keluar">
+              <Ikon nama="keluar" ukuran={16} /> Keluar
+            </button>
+          )}
+        </div>
+      </aside>
+      <main className="dashboard-main">{children}</main>
+    </div>
+  );
+}

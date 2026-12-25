@@ -19,9 +19,9 @@ const PAD_KIRI = 42;
 const PAD_KANAN = 26;
 const PAD_ATAS = 16;
 const PAD_BAWAH = 30;
-const WARNA_GARIS = '#1f6b4a';
-const WARNA_KISI = '#dde5df';
-const WARNA_KABUT = '#5b6a62';
+const WARNA_GARIS = '#086d5d';
+const WARNA_KISI = '#dae8e1';
+const WARNA_KABUT = '#526b64';
 
 function tanggalGrafik(iso) {
   if (!iso) return '-';

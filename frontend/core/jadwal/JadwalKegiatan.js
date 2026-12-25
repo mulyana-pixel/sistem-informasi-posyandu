@@ -8,6 +8,7 @@
 // Status Selesai / Akan datang dihitung backend dari tanggal kegiatan.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Kerangka from '../shared/Kerangka';
 
 const KUNCI_TOKEN = 'posyandu_token';
 const KUNCI_PENGGUNA = 'posyandu_pengguna';
@@ -266,7 +267,7 @@ export default function JadwalKegiatan({ namaProduk, fitur = {} }) {
     .join(', ');
 
   return (
-    <main className="kunjungan-main jadwal-main">
+    <Kerangka namaProduk={namaProduk} fitur={fitur} aktif="/jadwal" pengguna={pengguna} onKeluar={keluar}>
       <header className="dashboard-header">
         <div>
           <h1>Jadwal Kegiatan</h1>
@@ -479,6 +480,6 @@ export default function JadwalKegiatan({ namaProduk, fitur = {} }) {
           berstatus Akan datang.
         </p>
       </section>
-    </main>
+    </Kerangka>
   );
 }

@@ -18,6 +18,7 @@
 // laporan ditandai "—", bukan nol palsu.
 
 import { useEffect, useMemo, useState } from 'react';
+import Kerangka from '../shared/Kerangka';
 
 const KUNCI_TOKEN = 'posyandu_token';
 const KUNCI_PENGGUNA = 'posyandu_pengguna';
@@ -222,7 +223,7 @@ export default function LaporanKegiatan({ namaProduk, fitur = {} }) {
     .join(', ');
 
   return (
-    <main className="kunjungan-main laporan-main">
+    <Kerangka namaProduk={namaProduk} fitur={fitur} aktif="/laporan" pengguna={pengguna} onKeluar={keluar}>
       <header className="dashboard-header">
         <div>
           <h1>Laporan Dasar per Kegiatan</h1>
@@ -364,6 +365,6 @@ export default function LaporanKegiatan({ namaProduk, fitur = {} }) {
           dari Portal Ibu tidak dihitung dalam laporan ini.
         </p>
       </section>
-    </main>
+    </Kerangka>
   );
 }

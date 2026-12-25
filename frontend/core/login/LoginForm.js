@@ -14,14 +14,6 @@ const LABEL_PERAN = {
   IBU: 'Ibu',
 };
 
-// Akun demo mengikuti data contoh di backend/migrations/00002_data_contoh.sql.
-// Akun Ibu hanya ditampilkan bila Portal Ibu aktif pada konfigurasi produk.
-const AKUN_DEMO = [
-  { peran: 'Kader', username: 'kader', password: 'posyandu123' },
-  { peran: 'Bidan/Admin', username: 'bidan', password: 'posyandu123' },
-  { peran: 'Ibu', username: 'ibu', password: 'posyandu123', fitur: 'portalIbu' },
-];
-
 export default function LoginForm({ namaProduk, fitur = {} }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -117,8 +109,6 @@ export default function LoginForm({ namaProduk, fitur = {} }) {
     setGalat('');
   }
 
-  const akunDemo = AKUN_DEMO.filter((akun) => !akun.fitur || fitur[akun.fitur]);
-
   if (pengguna) {
     const peranKader = (pengguna.roles || []).includes('KADER');
     // Ibu diarahkan ke Portal Ibu bila fiturnya aktif (FR-PORTAL-01).
@@ -126,9 +116,8 @@ export default function LoginForm({ namaProduk, fitur = {} }) {
     const tujuanLanjut = peranKader ? '/dashboard' : peranIbu ? '/portal' : '/data';
     return (
       <section className="login-card">
-        <h1>Sistem Informasi Posyandu</h1>
-        <span className="produk">{namaProduk}</span>
-        <h2 className="judul-bagian">Anda sudah masuk</h2>
+        <p className="eyebrow">Akses Akun · {namaProduk}</p>
+        <h1>Anda sudah masuk</h1>
         <dl className="info-pengguna">
           <div>
             <dt>Nama</dt>
@@ -163,8 +152,9 @@ export default function LoginForm({ namaProduk, fitur = {} }) {
 
   return (
     <section className="login-card">
-      <h1>Sistem Informasi Posyandu</h1>
-      <span className="produk">{namaProduk}</span>
+      <p className="eyebrow">Akses Akun · {namaProduk}</p>
+      <h1>Masuk ke Posyandu</h1>
+      <p className="sub">Masukkan nama pengguna dan kata sandi.</p>
 
       <form className="login-form" onSubmit={kirim} noValidate>
         <label htmlFor="username">Nama pengguna</label>
@@ -173,6 +163,7 @@ export default function LoginForm({ namaProduk, fitur = {} }) {
           name="username"
           type="text"
           autoComplete="username"
+          placeholder="Masukkan nama pengguna"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           disabled={memproses}
@@ -184,6 +175,7 @@ export default function LoginForm({ namaProduk, fitur = {} }) {
           name="password"
           type="password"
           autoComplete="current-password"
+          placeholder="Masukkan kata sandi"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           disabled={memproses}
@@ -200,31 +192,6 @@ export default function LoginForm({ namaProduk, fitur = {} }) {
         </button>
       </form>
 
-      <div className="demo">
-        <h2 className="judul-bagian">Akun demo</h2>
-        <p className="demo-info">Klik akun untuk mengisi formulir.</p>
-        <ul className="daftar-demo">
-          {akunDemo.map((akun) => (
-            <li key={akun.username}>
-              <button
-                type="button"
-                className="demo-item"
-                onClick={() => {
-                  setUsername(akun.username);
-                  setPassword(akun.password);
-                  setGalat('');
-                }}
-              >
-                <span className="demo-peran">{akun.peran}</span>
-                <span className="demo-kredensial">
-                  <code>{akun.username}</code>
-                  <span>{akun.password}</span>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
     </section>
   );
 }
