@@ -66,6 +66,14 @@ input:focus, select:focus { outline: 2px solid var(--aksen); outline-offset: 1px
 .menu-item.aktif { background: var(--mint); color: var(--aksen); font-weight: 700; }
 .menu-grup { display: flex; flex-direction: column; gap: 2px; margin-top: 14px; }
 .menu-grup-label { padding: 0 10px; margin-bottom: 5px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--redup); }
+.menu-grup-tombol { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; border-radius: 8px; padding: 9px 10px; background: #f2f8f5; font: inherit; font-size: 14px; font-weight: 600; color: var(--teks); cursor: pointer; text-align: left; }
+.menu-grup-tombol:hover { background: var(--mint); }
+.menu-grup-tombol.aktif { background: var(--mint); color: var(--aksen); }
+.menu-grup-tombol span:nth-child(2) { flex: 1; }
+.menu-panah { display: inline-flex; color: var(--redup); transform: rotate(180deg); transition: transform 0.15s ease; }
+.menu-panah.terbuka { transform: rotate(0deg); }
+.menu-sub { padding-left: 38px; font-size: 13.5px; color: var(--redup); }
+.menu-sub.aktif { color: var(--aksen); }
 .sidebar-pengguna { margin-top: auto; border-top: 1px solid var(--garis); padding-top: 14px; display: flex; align-items: center; gap: 10px; }
 .avatar { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 50%; background: var(--mint); color: var(--aksen); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
 .sidebar-pengguna-info { display: flex; flex-direction: column; font-size: 13px; min-width: 0; }

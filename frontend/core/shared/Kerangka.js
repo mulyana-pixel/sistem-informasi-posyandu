@@ -1,5 +1,7 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+
 // Kerangka bersama semua halaman (bahasa visual Figma POSYANDU):
 // sidebar 240px, logo Posyandu, menu berkelompok yang semuanya tautan
 // aktif sesuai fitur konfigurasi produk. Menu fitur nonaktif tidak tampil.
@@ -18,6 +20,9 @@ const IKON = {
   portal: 'M5 2h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 18h.01',
   laporan: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 15l2 2 4-4',
   grafik: 'M3 3v18h18M7 15l4-5 3 3 5-7',
+  folder: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+  tas: 'M3 7h18v13H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 11v6M9 14h6',
+  panah: 'M6 15l6-6 6 6',
   keluar: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
 };
 
@@ -72,20 +77,36 @@ export function grupMenu(fitur = {}) {
   return [
     { judul: 'Ruang Kerja', item: [{ label: 'Dashboard', href: '/dashboard', ikon: 'dashboard' }] },
     {
-      judul: 'Data',
+      judul: 'Data', ikon: 'folder',
       item: [
         { label: 'Data Ibu & Balita', href: '/data', ikon: 'data' },
         { label: 'Jadwal Kegiatan', href: '/jadwal', ikon: 'jadwal' },
       ],
     },
-    { judul: 'Pelayanan', item: pelayanan },
-    { judul: 'Komunikasi', item: komunikasi },
-    { judul: 'Laporan', item: laporan },
+    { judul: 'Pelayanan', ikon: 'tas', item: pelayanan },
+    { judul: 'Komunikasi', ikon: 'pengingat', item: komunikasi },
+    { judul: 'Laporan', ikon: 'laporan', item: laporan },
   ].filter((grup) => grup.item.length > 0);
 }
 
 export default function Kerangka({ namaProduk, fitur = {}, aktif = '', pengguna, onKeluar, children }) {
-  let aktifTerpakai = false;
+  const grup = grupMenu(fitur);
+  // Dropdown kelompok seperti Figma: semua terbuka, klik judul
+  // membuka/menutup; kelompok halaman aktif selalu terbuka awal.
+  const [tertutup, setTertutup] = useState({});
+  const [hash, setHash] = useState('');
+  useEffect(() => {
+    const bacaHash = () => setHash(window.location.hash);
+    bacaHash();
+    window.addEventListener('hashchange', bacaHash);
+    return () => window.removeEventListener('hashchange', bacaHash);
+  }, []);
+  const alihGrup = (judul) => setTertutup((s) => ({ ...s, [judul]: !s[judul] }));
+  // Menu aktif: cocokkan hash dulu (mis. /layanan#vitamin-pmt) supaya
+  // highlight tidak selalu jatuh ke submenu pertama di halaman yang sama.
+  const semuaItem = grup.flatMap((g) => g.item);
+  const itemAktif = semuaItem.find((item) => aktif && item.href === `${aktif}${hash}`)
+    || semuaItem.find((item) => aktif && item.href.split('#')[0] === aktif);
   const inisial = (pengguna?.name || '?').trim().charAt(0).toUpperCase();
   return (
     <div className="dashboard-shell">
@@ -95,22 +116,48 @@ export default function Kerangka({ namaProduk, fitur = {}, aktif = '', pengguna,
           <div className="sidebar-produk">{namaProduk}</div>
         </div>
         <nav className="sidebar-menu" aria-label="Navigasi kader">
-          {grupMenu(fitur).map((grup) => (
-            <div className="menu-grup" key={grup.judul}>
-              <span className="menu-grup-label">{grup.judul}</span>
-              {grup.item.map((item) => {
-                const iniAktif = Boolean(aktif && !aktifTerpakai && item.href.split('#')[0] === aktif);
-                if (iniAktif) aktifTerpakai = true;
-                return (
-                  <a className={iniAktif ? 'menu-item aktif' : 'menu-item'} key={item.label}
-                    href={item.href} aria-current={iniAktif ? 'page' : undefined}>
-                    <Ikon nama={item.ikon} />
-                    {item.label}
-                  </a>
-                );
-              })}
-            </div>
-          ))}
+          {grup.map((g) => {
+            const adaAktif = g.item.some((item) => aktif && item.href.split('#')[0] === aktif);
+            const terbuka = adaAktif ? !tertutup[g.judul] : !tertutup[g.judul];
+            if (g.judul === 'Ruang Kerja') {
+              return (
+                <div className="menu-grup menu-grup-utama" key={g.judul}>
+                  <span className="menu-grup-label">{g.judul}</span>
+                  {g.item.map((item) => {
+                    const iniAktif = item === itemAktif;
+                    return (
+                      <a className={iniAktif ? 'menu-item aktif' : 'menu-item'} key={item.label}
+                        href={item.href} aria-current={iniAktif ? 'page' : undefined}>
+                        <Ikon nama={item.ikon} />
+                        {item.label}
+                      </a>
+                    );
+                  })}
+                </div>
+              );
+            }
+            return (
+              <div className="menu-grup" key={g.judul}>
+                <button type="button" className={adaAktif ? 'menu-grup-tombol aktif' : 'menu-grup-tombol'} aria-expanded={terbuka}
+                  onClick={() => alihGrup(g.judul)}>
+                  <Ikon nama={g.ikon} />
+                  <span>{g.judul}</span>
+                  <span className={terbuka ? 'menu-panah terbuka' : 'menu-panah'}>
+                    <Ikon nama="panah" ukuran={15} />
+                  </span>
+                </button>
+                {terbuka && g.item.map((item) => {
+                  const iniAktif = item === itemAktif;
+                  return (
+                    <a className={iniAktif ? 'menu-item menu-sub aktif' : 'menu-item menu-sub'} key={item.label}
+                      href={item.href} aria-current={iniAktif ? 'page' : undefined}>
+                      {item.label}
+                    </a>
+                  );
+                })}
+              </div>
+            );
+          })}
         </nav>
         <div className="sidebar-pengguna">
           <span className="avatar" aria-hidden="true">{inisial}</span>

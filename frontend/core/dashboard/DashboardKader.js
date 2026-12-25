@@ -279,14 +279,15 @@ export default function DashboardKader({ namaProduk, fitur = {}, ringkasan = {} 
           {fitur.imunisasi && <a className="pintasan" href="/layanan#imunisasi">Imunisasi</a>}
           {fitur.vitaminDanPmt && <a className="pintasan" href="/layanan#vitamin-pmt">Vitamin / PMT</a>}
           {fitur.penyuluhan && <a className="pintasan" href="/layanan#penyuluhan">Penyuluhan</a>}
-          {fitur.rujukanKePuskesmas && <a className="pintasan" href="/layanan">Rujukan</a>}
-          {fitur.grafikPertumbuhan && <a className="pintasan" href="/data">Grafik Pertumbuhan</a>}
+          {fitur.rujukanKePuskesmas && <a className="pintasan" href="/rujukan">Rujukan</a>}
+          {fitur.grafikPertumbuhan && <a className="pintasan" href="/grafik">Grafik Pertumbuhan</a>}
           {fitur.pengingatJadwal && (
-            <a className="pintasan" href="/jadwal">
+            <a className="pintasan" href="/pengingat">
               {fitur.kanalPengingat === 'sms' ? 'Pengingat SMS' : 'Pengingat WhatsApp'}
             </a>
           )}
           {fitur.portalIbu && <a className="pintasan" href="/portal">Pratinjau Portal Ibu</a>}
+          {fitur.dashboardPuskesmas && <a className="pintasan" href="/puskesmas">Dashboard Puskesmas</a>}
           <a className="pintasan" href="/laporan">{fitur.eksporLaporan ? 'Laporan & Ekspor' : 'Laporan Dasar'}</a>
         </section>
     </Kerangka>
