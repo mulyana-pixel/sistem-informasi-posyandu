@@ -27,14 +27,13 @@ lintas-pohon ada di [docs/model-fitur.md](docs/model-fitur.md).
 | Posyandu Dasar | https://posyandu-dasar.vercel.app |
 | Posyandu Lengkap | https://posyandu-lengkap.vercel.app |
 
-Frontend di Vercel, backend Go dan PostgreSQL di Railway. Akun demo,
-kata sandi semuanya `posyandu123`:
+Frontend di Vercel, backend Go dan PostgreSQL di Railway. Akun demo:
 
-| Peran | Username | Dasar | Lengkap |
-|---|---|---|---|
-| Kader | `kader` | ya | ya |
-| Bidan/Admin | `bidan` | ya | ya |
-| Ibu | `ibu` | tidak | ya, masuk Portal Ibu |
+| Peran | Username | Kata sandi | Dasar | Lengkap |
+|---|---|---|---|---|
+| Kader | `kader` | `posyandu123` | ya | ya |
+| Bidan/Admin | `bidan` | `posyandu123` | ya | ya |
+| Ibu | `ibu` | `posyandu123` | tidak | ya, masuk Portal Ibu |
 
 ## Teknologi
 
