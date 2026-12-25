@@ -89,19 +89,33 @@ export function grupMenu(fitur = {}) {
   ].filter((grup) => grup.item.length > 0);
 }
 
+const KUNCI_GRUP_TERBUKA = 'posyandu_grup_terbuka';
+
 export default function Kerangka({ namaProduk, fitur = {}, aktif = '', pengguna, onKeluar, children }) {
   const grup = grupMenu(fitur);
-  // Dropdown kelompok seperti Figma: semua tertutup awal, hanya
-  // kelompok yang diklik yang terbuka; membuka satu menutup yang lain.
+  // Dropdown kelompok seperti Figma: awal tertutup semua. Kelompok yang
+  // diklik tetap terbuka antar halaman (disimpan di sessionStorage),
+  // baru tertutup bila kelompok lain dibuka atau headernya diklik lagi.
   const [terbukaGrup, setTerbukaGrup] = useState(null);
   const [hash, setHash] = useState('');
   useEffect(() => {
+    const tersimpan = window.sessionStorage.getItem(KUNCI_GRUP_TERBUKA);
+    if (tersimpan && grupMenu(fitur).some((g) => g.judul === tersimpan && g.judul !== 'Ruang Kerja')) {
+      setTerbukaGrup(tersimpan);
+    }
     const bacaHash = () => setHash(window.location.hash);
     bacaHash();
     window.addEventListener('hashchange', bacaHash);
     return () => window.removeEventListener('hashchange', bacaHash);
+    // fitur dari konfigurasi produk, tetap selama sesi halaman.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const alihGrup = (judul) => setTerbukaGrup((s) => (s === judul ? null : judul));
+  const alihGrup = (judul) => {
+    const berikut = terbukaGrup === judul ? null : judul;
+    setTerbukaGrup(berikut);
+    if (berikut) window.sessionStorage.setItem(KUNCI_GRUP_TERBUKA, berikut);
+    else window.sessionStorage.removeItem(KUNCI_GRUP_TERBUKA);
+  };
   // Menu aktif: cocokkan hash dulu (mis. /layanan#vitamin-pmt) supaya
   // highlight tidak selalu jatuh ke submenu pertama di halaman yang sama.
   const semuaItem = grup.flatMap((g) => g.item);
