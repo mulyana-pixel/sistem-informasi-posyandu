@@ -206,3 +206,35 @@ span.menu-item { cursor: default; }
   .jadwal-saring .laporan-saring { flex-wrap: wrap; }
   .jadwal-saring .kunjungan-cari { width: 100%; }
 }
+
+/* Halaman Data Ibu & Balita */
+.data-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.data-form-panel { scroll-margin-top: 16px; }
+.data-form { margin-bottom: 0; }
+.data-form-aksi { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.data-form-aksi .tombol { margin-top: 0; }
+.data-panel { margin-bottom: 16px; scroll-margin-top: 16px; }
+.data-panel .galat, .data-panel .peringatan { margin: 0 0 10px; }
+.data-akun-panel { border-color: #cbd8d0; }
+.data-tombol-kecil { margin-top: 0; padding: 6px 10px; font-size: 13px; }
+.data-aksi { display: flex; flex-wrap: wrap; gap: 6px; }
+.data-jumlah-tampil { margin: 0; white-space: nowrap; }
+.tabel-data { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; }
+.tabel-data th, .tabel-data td { text-align: left; padding: 10px 12px; border-top: 1px solid #eef2ef; vertical-align: top; }
+.tabel-data thead th { border-top: 0; color: #5b6a62; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+.detail-profil { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 0 0 16px; }
+.detail-profil div { background: #f9fbfa; border: 1px solid #eef2ef; border-radius: 8px; padding: 10px 12px; }
+.detail-profil dt { color: #5b6a62; font-size: 12px; margin-bottom: 3px; }
+.detail-profil dd { margin: 0; font-size: 14px; font-weight: 600; }
+.data-subjudul { font-size: 14px; margin: 16px 0 8px; }
+.detail-profil + .data-subjudul { margin-top: 0; }
+@media (max-width: 860px) {
+  .data-form-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .data-form-aksi, .data-form-aksi .tombol { width: 100%; }
+  .data-jumlah-tampil { width: 100%; }
+  .data-panel .kunjungan-cari { width: 100%; }
+  .data-aksi { width: 100%; }
+  .data-aksi .tombol { flex: 1 1 120px; }
+}

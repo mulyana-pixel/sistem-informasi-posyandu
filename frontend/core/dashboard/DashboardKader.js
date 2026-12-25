@@ -39,7 +39,7 @@ function grupMenu(fitur = {}) {
     {
       judul: 'Data',
       item: [
-        { label: 'Data Ibu & Balita' },
+        { label: 'Data Ibu & Balita', href: '/data' },
         { label: 'Jadwal Kegiatan', href: '/jadwal' },
       ],
     },
