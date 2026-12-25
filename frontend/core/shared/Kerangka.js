@@ -53,20 +53,20 @@ export function grupMenu(fitur = {}) {
   if (fitur.imunisasi) pelayanan.push({ label: 'Imunisasi', href: '/layanan#imunisasi', ikon: 'imunisasi' });
   if (fitur.vitaminDanPmt) pelayanan.push({ label: 'Vitamin / PMT', href: '/layanan#vitamin-pmt', ikon: 'vitamin' });
   if (fitur.penyuluhan) pelayanan.push({ label: 'Penyuluhan', href: '/layanan#penyuluhan', ikon: 'penyuluhan' });
-  if (fitur.rujukanKePuskesmas) pelayanan.push({ label: 'Rujukan', href: '/layanan', ikon: 'rujukan' });
-  if (fitur.grafikPertumbuhan) pelayanan.push({ label: 'Grafik Pertumbuhan', href: '/data', ikon: 'grafik' });
+  if (fitur.rujukanKePuskesmas) pelayanan.push({ label: 'Rujukan', href: '/rujukan', ikon: 'rujukan' });
+  if (fitur.grafikPertumbuhan) pelayanan.push({ label: 'Grafik Pertumbuhan', href: '/grafik', ikon: 'grafik' });
 
   const komunikasi = [];
   if (fitur.pengingatJadwal) {
     komunikasi.push({
       label: fitur.kanalPengingat === 'sms' ? 'Pengingat SMS' : 'Pengingat WhatsApp',
-      href: '/jadwal', ikon: 'pengingat',
+      href: '/pengingat', ikon: 'pengingat',
     });
   }
   if (fitur.portalIbu) komunikasi.push({ label: 'Pratinjau Portal Ibu', href: '/portal', ikon: 'portal' });
 
   const laporan = [{ label: 'Laporan Dasar', href: '/laporan', ikon: 'laporan' }];
-  if (fitur.dashboardPuskesmas) laporan.push({ label: 'Dashboard Puskesmas', href: '/laporan', ikon: 'grafik' });
+  if (fitur.dashboardPuskesmas) laporan.push({ label: 'Dashboard Puskesmas', href: '/puskesmas', ikon: 'grafik' });
   if (fitur.eksporLaporan) laporan.push({ label: 'Ekspor Laporan', href: '/laporan', ikon: 'laporan' });
 
   return [
