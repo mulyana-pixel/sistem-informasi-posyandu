@@ -19,7 +19,6 @@ import (
 
 func tulisJSON(w http.ResponseWriter, status int, isi any) {
 	w.Header().Set("Content-Type", "application/json")
-	w.Header().Set("Access-Control-Allow-Origin", "*")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(isi)
 }
@@ -227,5 +226,5 @@ func main() {
 		port = "8080"
 	}
 	log.Printf("backend Go berjalan di :%s", port)
-	log.Fatal(http.ListenAndServe(":"+port, mux))
+	log.Fatal(http.ListenAndServe(":"+port, core.CORS(mux)))
 }

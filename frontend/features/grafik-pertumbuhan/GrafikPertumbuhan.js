@@ -1,4 +1,5 @@
 'use client';
+import { urlApi } from '../../core/shared/api';
 
 // Grafik Pertumbuhan (FR-GRAFIK-01, FR-PORTAL-02). Menampilkan berat dan
 // tinggi badan balita dari waktu ke waktu tanpa label diagnosis atau
@@ -194,7 +195,7 @@ export default function GrafikPertumbuhan({ childId }) {
     setPesanGalat('');
     (async () => {
       try {
-        const res = await fetch(`/api/children/${childId}/growth`, {
+        const res = await fetch(urlApi(`/api/children/${childId}/growth`), {
           headers: { Authorization: `Bearer ${localStorage.getItem(KUNCI_TOKEN) || ''}` },
           cache: 'no-store',
         });

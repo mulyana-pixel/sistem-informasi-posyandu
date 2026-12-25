@@ -170,7 +170,6 @@ func PenggunaDariKonteks(ctx context.Context) *Pengguna {
 
 func tulisGalat(w http.ResponseWriter, status int, pesan string) {
 	w.Header().Set("Content-Type", "application/json")
-	w.Header().Set("Access-Control-Allow-Origin", "*")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(map[string]string{"error": pesan})
 }
@@ -263,8 +262,7 @@ func HandlerLogin(pencari PencariPengguna, secret string) http.HandlerFunc {
 			return
 		}
 		w.Header().Set("Content-Type", "application/json")
-		w.Header().Set("Access-Control-Allow-Origin", "*")
-		_ = json.NewEncoder(w).Encode(map[string]any{
+			_ = json.NewEncoder(w).Encode(map[string]any{
 			"token":    token,
 			"pengguna": p,
 		})
@@ -281,7 +279,6 @@ func HandlerSaya() http.HandlerFunc {
 			return
 		}
 		w.Header().Set("Content-Type", "application/json")
-		w.Header().Set("Access-Control-Allow-Origin", "*")
-		_ = json.NewEncoder(w).Encode(map[string]any{"pengguna": p})
+			_ = json.NewEncoder(w).Encode(map[string]any{"pengguna": p})
 	}
 }

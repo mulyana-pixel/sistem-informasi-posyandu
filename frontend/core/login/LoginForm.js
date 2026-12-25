@@ -1,4 +1,5 @@
 'use client';
+import { urlApi, jalur } from '../shared/api';
 
 // Form login fitur inti (FR-AUTH-01). Token dari POST /api/auth/login
 // disimpan di localStorage dan dikirim sebagai Authorization: Bearer
@@ -24,7 +25,7 @@ export default function LoginForm({ namaProduk, fitur = {} }) {
 
     (async () => {
       try {
-        const res = await fetch('/api/auth/me', {
+        const res = await fetch(urlApi('/api/auth/me'), {
           headers: { Authorization: `Bearer ${token}` },
           cache: 'no-store',
         });
@@ -56,9 +57,9 @@ export default function LoginForm({ namaProduk, fitur = {} }) {
     if (!pengguna) return;
     const peran = pengguna.roles || [];
     if (peran.includes('KADER') || peran.includes('BIDAN_ADMIN')) {
-      window.location.replace('/dashboard');
+      window.location.replace(jalur('/dashboard'));
     } else if (peran.includes('IBU') && fitur.portalIbu) {
-      window.location.replace('/portal');
+      window.location.replace(jalur('/portal'));
     }
   }, [pengguna, fitur.portalIbu]);
 
@@ -74,7 +75,7 @@ export default function LoginForm({ namaProduk, fitur = {} }) {
 
     setMemproses(true);
     try {
-      const res = await fetch('/api/auth/login', {
+      const res = await fetch(urlApi('/api/auth/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username: nama, password }),

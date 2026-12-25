@@ -1,4 +1,5 @@
 'use client';
+import { urlApi, jalur } from '../shared/api';
 
 // Tampilan Dashboard Kader dan Bidan/Admin (fitur inti). Memeriksa sesi lewat
 // GET /api/auth/me dengan token Bearer, menampilkan menu sesuai
@@ -64,27 +65,27 @@ export default function DashboardKader({ namaProduk, fitur = {}, ringkasan = {} 
   function keluar() {
     localStorage.removeItem(KUNCI_TOKEN);
     localStorage.removeItem(KUNCI_PENGGUNA);
-    window.location.href = '/login';
+    window.location.href = jalur('/login');
   }
 
   useEffect(() => {
     const token = localStorage.getItem(KUNCI_TOKEN);
     if (!token) {
-      window.location.replace('/login');
+      window.location.replace(jalur('/login'));
       return;
     }
 
     let batal = false;
     (async () => {
       try {
-        const res = await fetch('/api/auth/me', {
+        const res = await fetch(urlApi('/api/auth/me'), {
           headers: { Authorization: `Bearer ${token}` },
           cache: 'no-store',
         });
         if (res.status === 401) {
           localStorage.removeItem(KUNCI_TOKEN);
           localStorage.removeItem(KUNCI_PENGGUNA);
-          window.location.replace('/login');
+          window.location.replace(jalur('/login'));
           return;
         }
         const data = await res.json().catch(() => ({}));
@@ -125,7 +126,7 @@ export default function DashboardKader({ namaProduk, fitur = {}, ringkasan = {} 
       setMemuatKegiatan(true);
       setGalatKegiatan('');
       try {
-        const res = await fetch('/api/activities/next', {
+        const res = await fetch(urlApi('/api/activities/next'), {
           headers: { Authorization: `Bearer ${token}` },
           cache: 'no-store',
         });
@@ -201,19 +202,19 @@ export default function DashboardKader({ namaProduk, fitur = {}, ringkasan = {} 
         </header>
 
         <section className="ringkasan-grid" aria-label="Ringkasan angka">
-          <a className="ringkasan-card" href="/data">
+          <a className="ringkasan-card" href={jalur('/data')}>
             <span>Balita terdaftar</span>
             <strong>{ringkasan.jumlahBalita ?? '—'}</strong>
           </a>
-          <a className="ringkasan-card" href="/jadwal">
+          <a className="ringkasan-card" href={jalur('/jadwal')}>
             <span>Kegiatan terjadwal</span>
             <strong>{ringkasan.jumlahKegiatan ?? '—'}</strong>
           </a>
-          <a className="ringkasan-card" href="/kunjungan">
+          <a className="ringkasan-card" href={jalur('/kunjungan')}>
             <span>Kunjungan &amp; penimbangan</span>
             <strong>Check-in</strong>
           </a>
-          <a className="ringkasan-card" href="/laporan">
+          <a className="ringkasan-card" href={jalur('/laporan')}>
             <span>Laporan</span>
             <strong>Rekap</strong>
           </a>
@@ -240,7 +241,7 @@ export default function DashboardKader({ namaProduk, fitur = {}, ringkasan = {} 
                   Pukul {kegiatanBerikutnya.startTime}–{kegiatanBerikutnya.endTime}
                 </span>
                 <span>{kegiatanBerikutnya.location || 'Tempat belum diisi'}</span>
-                <a className="tombol tombol-kedua" href="/jadwal">
+                <a className="tombol tombol-kedua" href={jalur('/jadwal')}>
                   Lihat Jadwal Kegiatan
                 </a>
               </div>
@@ -273,22 +274,22 @@ export default function DashboardKader({ namaProduk, fitur = {}, ringkasan = {} 
         </article>
 
         <section className="pintasan-grid" aria-label="Pintasan fitur">
-          <a className="pintasan" href="/data">Data Ibu &amp; Balita</a>
-          <a className="pintasan" href="/jadwal">Jadwal Kegiatan</a>
-          <a className="pintasan" href="/kunjungan">Kunjungan &amp; Penimbangan</a>
-          {fitur.imunisasi && <a className="pintasan" href="/layanan#imunisasi">Imunisasi</a>}
-          {fitur.vitaminDanPmt && <a className="pintasan" href="/layanan#vitamin-pmt">Vitamin / PMT</a>}
-          {fitur.penyuluhan && <a className="pintasan" href="/layanan#penyuluhan">Penyuluhan</a>}
-          {fitur.rujukanKePuskesmas && <a className="pintasan" href="/rujukan">Rujukan</a>}
-          {fitur.grafikPertumbuhan && <a className="pintasan" href="/grafik">Grafik Pertumbuhan</a>}
+          <a className="pintasan" href={jalur('/data')}>Data Ibu &amp; Balita</a>
+          <a className="pintasan" href={jalur('/jadwal')}>Jadwal Kegiatan</a>
+          <a className="pintasan" href={jalur('/kunjungan')}>Kunjungan &amp; Penimbangan</a>
+          {fitur.imunisasi && <a className="pintasan" href={jalur('/layanan#imunisasi')}>Imunisasi</a>}
+          {fitur.vitaminDanPmt && <a className="pintasan" href={jalur('/layanan#vitamin-pmt')}>Vitamin / PMT</a>}
+          {fitur.penyuluhan && <a className="pintasan" href={jalur('/layanan#penyuluhan')}>Penyuluhan</a>}
+          {fitur.rujukanKePuskesmas && <a className="pintasan" href={jalur('/rujukan')}>Rujukan</a>}
+          {fitur.grafikPertumbuhan && <a className="pintasan" href={jalur('/grafik')}>Grafik Pertumbuhan</a>}
           {fitur.pengingatJadwal && (
-            <a className="pintasan" href="/pengingat">
+            <a className="pintasan" href={jalur('/pengingat')}>
               {fitur.kanalPengingat === 'sms' ? 'Pengingat SMS' : 'Pengingat WhatsApp'}
             </a>
           )}
-          {fitur.portalIbu && <a className="pintasan" href="/portal">Pratinjau Portal Ibu</a>}
-          {fitur.dashboardPuskesmas && <a className="pintasan" href="/puskesmas">Dashboard Puskesmas</a>}
-          <a className="pintasan" href="/laporan">{fitur.eksporLaporan ? 'Laporan & Ekspor' : 'Laporan Dasar'}</a>
+          {fitur.portalIbu && <a className="pintasan" href={jalur('/portal')}>Pratinjau Portal Ibu</a>}
+          {fitur.dashboardPuskesmas && <a className="pintasan" href={jalur('/puskesmas')}>Dashboard Puskesmas</a>}
+          <a className="pintasan" href={jalur('/laporan')}>{fitur.eksporLaporan ? 'Laporan & Ekspor' : 'Laporan Dasar'}</a>
         </section>
     </Kerangka>
   );

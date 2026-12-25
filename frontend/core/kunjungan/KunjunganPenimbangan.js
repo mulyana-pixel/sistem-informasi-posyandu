@@ -1,4 +1,5 @@
 'use client';
+import { urlApi, jalur } from '../shared/api';
 
 // Layar Kunjungan dan Penimbangan untuk kader (FR-KUNJ-01, FR-KUNJ-02,
 // FR-KUNJ-03, FR-TIMBANG-01, FR-TIMBANG-02).
@@ -29,7 +30,7 @@ function tokenTersimpan() {
 }
 
 async function ambil(path, opsi = {}) {
-  const res = await fetch(path, {
+  const res = await fetch(urlApi(path), {
     ...opsi,
     headers: {
       Authorization: `Bearer ${tokenTersimpan()}`,
@@ -131,7 +132,7 @@ export default function KunjunganPenimbangan({ namaProduk, fitur = {} }) {
   // Periksa sesi, lalu muat kegiatan dan balita dari endpoint yang sudah ada.
   useEffect(() => {
     if (!tokenTersimpan()) {
-      window.location.replace('/login');
+      window.location.replace(jalur('/login'));
       return;
     }
     let batal = false;
@@ -141,7 +142,7 @@ export default function KunjunganPenimbangan({ namaProduk, fitur = {} }) {
         if (sesi.status === 401) {
           localStorage.removeItem(KUNCI_TOKEN);
           localStorage.removeItem(KUNCI_PENGGUNA);
-          window.location.replace('/login');
+          window.location.replace(jalur('/login'));
           return;
         }
         if (!sesi.ok) throw new Error(sesi.data.error || 'Sesi tidak bisa diperiksa.');
@@ -284,7 +285,7 @@ export default function KunjunganPenimbangan({ namaProduk, fitur = {} }) {
   function keluar() {
     localStorage.removeItem(KUNCI_TOKEN);
     localStorage.removeItem(KUNCI_PENGGUNA);
-    window.location.href = '/login';
+    window.location.href = jalur('/login');
   }
 
   if (status === 'memeriksa') {

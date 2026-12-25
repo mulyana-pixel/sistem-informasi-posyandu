@@ -23,10 +23,10 @@ Dokumen terkait:
 
 | Konfigurasi | Tautan |
 |---|---|
-| Posyandu Dasar | https://posyandu-dasar.vercel.app |
-| Posyandu Lengkap | https://posyandu-lengkap.vercel.app |
+| Posyandu Dasar | https://mulyana-pixel.github.io/sistem-informasi-posyandu/dasar/ |
+| Posyandu Lengkap | https://mulyana-pixel.github.io/sistem-informasi-posyandu/lengkap/ |
 
-Frontend di Vercel, backend Go dan PostgreSQL di Railway. Akun demo:
+Frontend static di GitHub Pages, di-deploy GitHub Actions; backend Go dan PostgreSQL di Railway. Akun demo:
 
 | Peran | Username | Kata sandi | Dasar | Lengkap |
 |---|---|---|---|---|
@@ -58,7 +58,7 @@ melanggar grup OR, grup XOR, atau 5 batasan lintas-pohon.
 | Basis data | PostgreSQL 16 |
 | Autentikasi | Token bertanda tangan (12 jam), bcrypt, peran Kader/Bidan-Admin/Ibu |
 | Pengujian | Uji otomatis Go (`go test`), uji manual pada produk live |
-| Deployment | Docker Compose untuk lokal; Vercel (frontend) dan Railway (backend + PostgreSQL) untuk live |
+| Deployment | Docker Compose untuk lokal; GitHub Actions + GitHub Pages (frontend static) dan Railway (backend + PostgreSQL) untuk live |
 
 ## Struktur proyek
 
@@ -74,10 +74,11 @@ sistem-informasi-posyandu/
 │   ├── features/            # Folder penanda satu per fitur opsional
 │   └── migrations/          # Skema PostgreSQL dan data contoh
 ├── frontend/                # Frontend Next.js
-│   ├── app/                 # Rute halaman dan proxy /api ke backend
+│   ├── app/                 # Rute halaman (static export)
 │   ├── core/                # Komponen per halaman dan kerangka sidebar
 │   └── features/            # Komponen fitur opsional (grafik pertumbuhan)
 ├── docs/                    # SRS, model fitur, arsitektur, API, perencanaan
+├── .github/workflows/       # GitHub Actions: uji Go, build, deploy Pages
 └── docker-compose.yml       # Frontend, backend, dan PostgreSQL untuk lokal
 ```
 

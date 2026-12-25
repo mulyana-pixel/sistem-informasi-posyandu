@@ -1,4 +1,5 @@
 'use client';
+import { urlApi, jalur } from '../shared/api';
 
 // Layar Portal Ibu (FR-PORTAL-01 sampai FR-PORTAL-03) dan Konfirmasi
 // Kehadiran (FR-KONF-01 sampai FR-KONF-03). Ibu hanya melihat jadwal
@@ -37,7 +38,7 @@ const KUNCI_PENGGUNA = 'posyandu_pengguna';
 const LABEL_JENIS_KELAMIN = { LAKI_LAKI: 'Laki-laki', PEREMPUAN: 'Perempuan' };
 
 async function ambil(path, opsi = {}) {
-  const res = await fetch(path, {
+  const res = await fetch(urlApi(path), {
     ...opsi,
     headers: {
       Authorization: `Bearer ${localStorage.getItem(KUNCI_TOKEN)}`,
@@ -87,7 +88,7 @@ export default function PortalIbu({ namaProduk, fitur = {} }) {
   // Periksa sesi, lalu muat data portal ibu yang login.
   useEffect(() => {
     if (!localStorage.getItem(KUNCI_TOKEN)) {
-      window.location.replace('/login');
+      window.location.replace(jalur('/login'));
       return;
     }
     let batal = false;
@@ -97,7 +98,7 @@ export default function PortalIbu({ namaProduk, fitur = {} }) {
         if (sesi.status === 401) {
           localStorage.removeItem(KUNCI_TOKEN);
           localStorage.removeItem(KUNCI_PENGGUNA);
-          window.location.replace('/login');
+          window.location.replace(jalur('/login'));
           return;
         }
         if (!sesi.ok) throw new Error(sesi.data.error || 'Sesi tidak bisa diperiksa.');
@@ -186,7 +187,7 @@ export default function PortalIbu({ namaProduk, fitur = {} }) {
   function keluar() {
     localStorage.removeItem(KUNCI_TOKEN);
     localStorage.removeItem(KUNCI_PENGGUNA);
-    window.location.href = '/login';
+    window.location.href = jalur('/login');
   }
 
   if (status === 'memeriksa') {

@@ -1,4 +1,5 @@
 'use client';
+import { urlApi, jalur } from '../shared/api';
 
 // Layar Laporan Dasar per kegiatan untuk kader dan bidan/admin
 // (FR-LAP-01). Jumlah kehadiran resmi hanya dihitung dari check-in
@@ -26,7 +27,7 @@ const PERAN_DIIZINKAN = ['KADER', 'BIDAN_ADMIN'];
 const LABEL_PERAN = { KADER: 'Kader', BIDAN_ADMIN: 'Bidan/Admin', IBU: 'Ibu' };
 
 async function ambil(path) {
-  const res = await fetch(path, {
+  const res = await fetch(urlApi(path), {
     headers: { Authorization: `Bearer ${localStorage.getItem(KUNCI_TOKEN)}` },
     cache: 'no-store',
   });
@@ -70,7 +71,7 @@ export default function LaporanKegiatan({ namaProduk, fitur = {} }) {
 
   useEffect(() => {
     if (!localStorage.getItem(KUNCI_TOKEN)) {
-      window.location.replace('/login');
+      window.location.replace(jalur('/login'));
       return;
     }
     let batal = false;
@@ -80,7 +81,7 @@ export default function LaporanKegiatan({ namaProduk, fitur = {} }) {
         if (sesi.status === 401) {
           localStorage.removeItem(KUNCI_TOKEN);
           localStorage.removeItem(KUNCI_PENGGUNA);
-          window.location.replace('/login');
+          window.location.replace(jalur('/login'));
           return;
         }
         if (!sesi.ok) throw new Error(sesi.data.error || 'Sesi tidak bisa diperiksa.');
@@ -151,7 +152,7 @@ export default function LaporanKegiatan({ namaProduk, fitur = {} }) {
     setPesan('');
     setMengunduh(true);
     try {
-      const res = await fetch('/api/reports/activities.csv', {
+      const res = await fetch(urlApi('/api/reports/activities.csv'), {
         headers: { Authorization: `Bearer ${localStorage.getItem(KUNCI_TOKEN)}` },
         cache: 'no-store',
       });
@@ -181,7 +182,7 @@ export default function LaporanKegiatan({ namaProduk, fitur = {} }) {
   function keluar() {
     localStorage.removeItem(KUNCI_TOKEN);
     localStorage.removeItem(KUNCI_PENGGUNA);
-    window.location.href = '/login';
+    window.location.href = jalur('/login');
   }
 
   if (status === 'memeriksa') {

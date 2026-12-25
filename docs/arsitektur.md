@@ -2,10 +2,11 @@
 
 Aplikasi terdiri dari tiga bagian:
 
-- `frontend/` — Next.js, tampilan kader, bidan/admin, dan Portal Ibu.
-  Permintaan `/api/...` diteruskan proxy server-side ke backend, jadi
-  tidak ada masalah CORS. Menu dan halaman hanya tampil untuk fitur yang
-  aktif pada konfigurasi produk.
+- `frontend/` — Next.js static export, tampilan kader, bidan/admin, dan
+  Portal Ibu. Browser memanggil backend langsung
+  (`NEXT_PUBLIC_API_URL` ditetapkan saat build); backend mengizinkan
+  origin GitHub Pages dan localhost lewat CORS. Menu dan halaman hanya
+  tampil untuk fitur yang aktif pada konfigurasi produk.
 - `backend/` — Go, REST API JSON di bawah `/api`, autentikasi dan peran,
   aturan bisnis, dan validator konfigurasi produk. Setiap route dijaga
   berurutan: fitur aktif, login, lalu peran yang diizinkan.
@@ -30,10 +31,10 @@ yang tidak aktif menjawab 404. Model fiturnya ada di
 Backend: `main.go` di root backend untuk bootstrap dan route,
 `config-loader/` untuk pembaca dan validator konfigurasi, `core/` untuk
 logika per area (satu berkas per area: auth, data, jadwal, kunjungan,
-laporan, layanan, portal, ringkasan, pengguna), `features/` folder penanda
+laporan, layanan, portal, ringkasan, pengguna, cors), `features/` folder penanda
 satu per fitur opsional, dan `migrations/` untuk skema PostgreSQL.
 
-Frontend: `app/` untuk rute halaman dan proxy API, `core/` untuk komponen
+Frontend: `app/` untuk rute halaman, `core/` untuk komponen
 per halaman beserta kerangka sidebar bersama, dan `features/` untuk
 komponen fitur opsional.
 
@@ -41,6 +42,7 @@ komponen fitur opsional.
 
 Untuk lokal, ketiga bagian dijalankan Docker Compose. Untuk live, dua
 konfigurasi di-deploy dari basis kode yang sama dengan berkas konfigurasi
-berbeda: frontend Posyandu Dasar dan Posyandu Lengkap di Vercel, backend
+berbeda: frontend static Posyandu Dasar dan Posyandu Lengkap di GitHub Pages
+(di-deploy GitHub Actions, browser memanggil backend langsung), backend
 dan PostgreSQL masing-masing di Railway. Tautan live dan akun demo ada di
-README; detail kebutuhan ada di [SRS](SRS.md) bagian 9 dan 10.
+README; detail kebutuhan ada di [SRS](SRS.md) bagian 9.

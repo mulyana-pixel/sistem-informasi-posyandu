@@ -1,4 +1,5 @@
 'use client';
+import { urlApi, jalur } from '../shared/api';
 
 // Layar Layanan Tambahan untuk kader dan bidan/admin: pencatatan dan
 // riwayat imunisasi (FR-IMUN-01, FR-IMUN-02), vitamin/PMT (FR-VIT-01,
@@ -27,7 +28,7 @@ const PERAN_DIIZINKAN = ['KADER', 'BIDAN_ADMIN'];
 const LABEL_PERAN = { KADER: 'Kader', BIDAN_ADMIN: 'Bidan/Admin', IBU: 'Ibu' };
 
 async function ambil(path, opsi = {}) {
-  const res = await fetch(path, {
+  const res = await fetch(urlApi(path), {
     ...opsi,
     headers: {
       Authorization: `Bearer ${localStorage.getItem(KUNCI_TOKEN)}`,
@@ -127,7 +128,7 @@ export default function LayananTambahan({ namaProduk, fitur = {} }) {
   // Periksa sesi, lalu muat balita, kegiatan, dan riwayat tiap fitur aktif.
   useEffect(() => {
     if (!localStorage.getItem(KUNCI_TOKEN)) {
-      window.location.replace('/login');
+      window.location.replace(jalur('/login'));
       return;
     }
     let batal = false;
@@ -137,7 +138,7 @@ export default function LayananTambahan({ namaProduk, fitur = {} }) {
         if (sesi.status === 401) {
           localStorage.removeItem(KUNCI_TOKEN);
           localStorage.removeItem(KUNCI_PENGGUNA);
-          window.location.replace('/login');
+          window.location.replace(jalur('/login'));
           return;
         }
         if (!sesi.ok) throw new Error(sesi.data.error || 'Sesi tidak bisa diperiksa.');
@@ -306,7 +307,7 @@ export default function LayananTambahan({ namaProduk, fitur = {} }) {
   function keluar() {
     localStorage.removeItem(KUNCI_TOKEN);
     localStorage.removeItem(KUNCI_PENGGUNA);
-    window.location.href = '/login';
+    window.location.href = jalur('/login');
   }
 
   if (status === 'memeriksa') {

@@ -29,8 +29,8 @@ commit yang menyelesaikan issue menutupnya otomatis.
    dengan halaman sendiri dan hanya tampil pada konfigurasi yang memilihnya.
 4. **Deploy dua konfigurasi live** — selesai 25 Desember 2026. Posyandu
    Dasar (8 fitur) dan Posyandu Lengkap (18 fitur) live dari satu basis
-   kode: frontend di Vercel, backend dan PostgreSQL di Railway. Tautan dan
-   akun demo ada di README dan SRS bagian 10.
+   kode: frontend static di GitHub Pages lewat GitHub Actions, backend
+   dan PostgreSQL di Railway. Tautan dan akun demo ada di README.
 5. **Pengujian dan dokumentasi** — selesai. Uji otomatis Go untuk
    validator konfigurasi dan area backend, uji manual tambah data pada
    semua fitur produk live, SRS final, dan dokumentasi repo dirapikan

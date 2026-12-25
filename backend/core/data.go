@@ -217,7 +217,6 @@ type HandlerData struct {
 
 func tulisJSONData(w http.ResponseWriter, status int, isi any) {
 	w.Header().Set("Content-Type", "application/json")
-	w.Header().Set("Access-Control-Allow-Origin", "*")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(isi)
 }

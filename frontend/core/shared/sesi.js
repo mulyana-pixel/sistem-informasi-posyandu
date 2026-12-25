@@ -1,12 +1,13 @@
 'use client';
+import { urlApi, jalur } from './api';
 import { useEffect, useState } from 'react';
 export const KUNCI_TOKEN = 'posyandu_token';
 export async function ambil(path, opsi = {}) {
-  const res = await fetch(path, { ...opsi, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem(KUNCI_TOKEN)}`, ...(opsi.headers || {}) }, cache: 'no-store' });
+  const res = await fetch(urlApi(path), { ...opsi, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem(KUNCI_TOKEN)}`, ...(opsi.headers || {}) }, cache: 'no-store' });
   const data = await res.json().catch(() => ({}));
   return { ok: res.ok, status: res.status, data };
 }
-export function keluar() { localStorage.removeItem(KUNCI_TOKEN); localStorage.removeItem('posyandu_pengguna'); window.location.href = '/login'; }
+export function keluar() { localStorage.removeItem(KUNCI_TOKEN); localStorage.removeItem('posyandu_pengguna'); window.location.href = jalur('/login'); }
 export function tanggalIndonesia(iso) { if (!iso) return '-'; const t = new Date(`${iso}T00:00:00`); return Number.isNaN(t.getTime()) ? iso : t.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }); }
 // status: memeriksa | diizinkan | terlarang | tidakAktif | galat
 export function useSesi(peranDiizinkan, fiturAktif) {
@@ -14,7 +15,7 @@ export function useSesi(peranDiizinkan, fiturAktif) {
   const [pengguna, setPengguna] = useState(null);
   const [galat, setGalat] = useState('');
   useEffect(() => {
-    if (!localStorage.getItem(KUNCI_TOKEN)) { window.location.replace('/login'); return; }
+    if (!localStorage.getItem(KUNCI_TOKEN)) { window.location.replace(jalur('/login')); return; }
     let batal = false;
     (async () => {
       try {

@@ -1,7 +1,20 @@
-// Halaman awal langsung diarahkan ke login (FR-AUTH-01). Nama produk
-// dan fitur aktif tampil di halaman login dari GET /api/config.
-import { redirect } from 'next/navigation';
+'use client';
+
+// Halaman awal langsung diarahkan ke login (FR-AUTH-01). Static export
+// tidak punya redirect server, jadi browser yang mengalihkan.
+import { useEffect } from 'react';
+import { jalur } from '../core/shared/api';
 
 export default function Halaman() {
-  redirect('/login');
+  useEffect(() => {
+    window.location.replace(jalur('/login'));
+  }, []);
+  return (
+    <main className="login-page">
+      <section className="login-card">
+        <h1>Sistem Informasi Posyandu</h1>
+        <p className="sub"><a href={jalur('/login')}>Masuk</a></p>
+      </section>
+    </main>
+  );
 }

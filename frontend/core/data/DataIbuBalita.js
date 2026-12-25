@@ -1,4 +1,5 @@
 'use client';
+import { urlApi, jalur } from '../shared/api';
 
 // Layar Data Ibu & Balita untuk kader dan bidan/admin (FR-DATA-01,
 // FR-DATA-02, FR-DATA-03, FR-DATA-04).
@@ -38,7 +39,7 @@ function tokenTersimpan() {
 }
 
 async function ambil(path, opsi = {}) {
-  const res = await fetch(path, {
+  const res = await fetch(urlApi(path), {
     ...opsi,
     headers: {
       Authorization: `Bearer ${tokenTersimpan()}`,
@@ -131,7 +132,7 @@ export default function DataIbuBalita({ namaProduk, fitur = {} }) {
   // Periksa sesi, lalu muat data ibu dan balita.
   useEffect(() => {
     if (!tokenTersimpan()) {
-      window.location.replace('/login');
+      window.location.replace(jalur('/login'));
       return;
     }
     let batal = false;
@@ -141,7 +142,7 @@ export default function DataIbuBalita({ namaProduk, fitur = {} }) {
         if (sesi.status === 401) {
           localStorage.removeItem(KUNCI_TOKEN);
           localStorage.removeItem(KUNCI_PENGGUNA);
-          window.location.replace('/login');
+          window.location.replace(jalur('/login'));
           return;
         }
         if (!sesi.ok) throw new Error(sesi.data.error || 'Sesi tidak bisa diperiksa.');
@@ -513,7 +514,7 @@ export default function DataIbuBalita({ namaProduk, fitur = {} }) {
   function keluar() {
     localStorage.removeItem(KUNCI_TOKEN);
     localStorage.removeItem(KUNCI_PENGGUNA);
-    window.location.href = '/login';
+    window.location.href = jalur('/login');
   }
 
   if (status === 'memeriksa') {

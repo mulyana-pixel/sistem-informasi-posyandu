@@ -1,4 +1,5 @@
 'use client';
+import { jalur } from './api';
 
 import { useEffect, useState } from 'react';
 
@@ -141,7 +142,7 @@ export default function Kerangka({ namaProduk, fitur = {}, aktif = '', pengguna,
                     const iniAktif = item === itemAktif;
                     return (
                       <a className={iniAktif ? 'menu-item aktif' : 'menu-item'} key={item.label}
-                        href={item.href} aria-current={iniAktif ? 'page' : undefined}>
+                        href={jalur(item.href)} aria-current={iniAktif ? 'page' : undefined}>
                         <Ikon nama={item.ikon} />
                         {item.label}
                       </a>
@@ -164,7 +165,7 @@ export default function Kerangka({ namaProduk, fitur = {}, aktif = '', pengguna,
                   const iniAktif = item === itemAktif;
                   return (
                     <a className={iniAktif ? 'menu-item menu-sub aktif' : 'menu-item menu-sub'} key={item.label}
-                      href={item.href} aria-current={iniAktif ? 'page' : undefined}>
+                      href={jalur(item.href)} aria-current={iniAktif ? 'page' : undefined}>
                       {item.label}
                     </a>
                   );
