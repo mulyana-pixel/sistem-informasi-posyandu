@@ -1,25 +1,46 @@
 # Arsitektur
 
-Aplikasi terdiri dari tiga bagian yang dijalankan dengan Docker Compose:
+Aplikasi terdiri dari tiga bagian:
 
 - `frontend/` — Next.js, tampilan kader, bidan/admin, dan Portal Ibu.
+  Permintaan `/api/...` diteruskan proxy server-side ke backend, jadi
+  tidak ada masalah CORS. Menu dan halaman hanya tampil untuk fitur yang
+  aktif pada konfigurasi produk.
 - `backend/` — Go, REST API JSON di bawah `/api`, autentikasi dan peran,
-  aturan bisnis, dan validator konfigurasi produk.
-- PostgreSQL — basis data, skemanya mengikuti model domain pada SRS bagian 3.
+  aturan bisnis, dan validator konfigurasi produk. Setiap route dijaga
+  berurutan: fitur aktif, login, lalu peran yang diizinkan.
+- PostgreSQL — basis data, skemanya mengikuti model domain pada SRS
+  bagian 3 dan dibuat migrasi di `backend/migrations/` saat backend
+  dinyalakan. Lihat [skema-database.md](skema-database.md).
+
+## Variabilitas
 
 Satu basis kode menghasilkan tiga konfigurasi produk. Berkas konfigurasi di
 folder `config/` (`p1-dasar.json`, `p2-menengah.json`, `p3-lengkap.json`)
 memilih fitur yang aktif dan dibaca backend saat aplikasi dinyalakan.
-Validator memeriksa konfigurasi terhadap grup OR, grup XOR, dan 5 batasan
-lintas-pohon. Frontend membaca `GET /api/config` dan hanya menampilkan menu
-serta layar milik fitur yang aktif; endpoint fitur yang tidak aktif juga
-tidak tersedia.
+Validator di `backend/config-loader/` memeriksa konfigurasi terhadap grup
+OR Layanan Tambahan, grup XOR Kanal Pengingat, dan 5 batasan lintas-pohon;
+konfigurasi yang melanggar ditolak. Frontend membaca `GET /api/config` dan
+hanya menampilkan menu serta layar milik fitur yang aktif; endpoint fitur
+yang tidak aktif menjawab 404. Model fiturnya ada di
+[model-fitur.md](model-fitur.md).
 
-Struktur backend mengikuti pola WangiKiloan: `main.go` di root backend,
+## Struktur backend dan frontend
+
+Backend: `main.go` di root backend untuk bootstrap dan route,
 `config-loader/` untuk pembaca dan validator konfigurasi, `core/` untuk
-fitur inti yang selalu aktif (satu berkas per area), `features/` untuk satu
-folder per fitur opsional, dan `migrations/` untuk skema PostgreSQL.
+logika per area (satu berkas per area: auth, data, jadwal, kunjungan,
+laporan, layanan, portal, ringkasan, pengguna), `features/` folder penanda
+satu per fitur opsional, dan `migrations/` untuk skema PostgreSQL.
 
-Posyandu Dasar dan Posyandu Lengkap di-deploy live dari basis kode yang sama
-dengan berkas konfigurasi berbeda. Detail kebutuhan ada di
-[SRS](SRS.md) bagian 9.
+Frontend: `app/` untuk rute halaman dan proxy API, `core/` untuk komponen
+per halaman beserta kerangka sidebar bersama, dan `features/` untuk
+komponen fitur opsional.
+
+## Deployment
+
+Untuk lokal, ketiga bagian dijalankan Docker Compose. Untuk live, dua
+konfigurasi di-deploy dari basis kode yang sama dengan berkas konfigurasi
+berbeda: frontend Posyandu Dasar dan Posyandu Lengkap di Vercel, backend
+dan PostgreSQL masing-masing di Railway. Tautan live dan akun demo ada di
+README; detail kebutuhan ada di [SRS](SRS.md) bagian 9 dan 10.
