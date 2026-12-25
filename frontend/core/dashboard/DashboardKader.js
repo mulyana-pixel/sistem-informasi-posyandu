@@ -1,6 +1,6 @@
 'use client';
 
-// Tampilan Dashboard Kader (fitur inti). Memeriksa sesi lewat
+// Tampilan Dashboard Kader dan Bidan/Admin (fitur inti). Memeriksa sesi lewat
 // GET /api/auth/me dengan token Bearer, menampilkan menu sesuai
 // konfigurasi produk yang aktif, dan mengambil kegiatan berikutnya
 // dari GET /api/activities/next (FR-JADWAL-02).
@@ -96,7 +96,7 @@ export default function DashboardKader({ namaProduk, fitur = {}, ringkasan = {} 
         }
         const p = data.pengguna;
         setPengguna(p);
-        if (!p || !(p.roles || []).includes('KADER')) {
+        if (!p || !(p.roles || []).some((r) => r === 'KADER' || r === 'BIDAN_ADMIN')) {
           setStatus('terlarang');
           return;
         }
@@ -166,7 +166,7 @@ export default function DashboardKader({ namaProduk, fitur = {}, ringkasan = {} 
     return (
       <main className="login-page">
         <section className="login-card">
-          <h1>Dashboard Kader</h1>
+          <h1>Dashboard</h1>
           <p className="sub">{galat}</p>
           <button type="button" className="tombol tombol-utama" onClick={() => window.location.reload()}>
             Muat Ulang
@@ -181,7 +181,7 @@ export default function DashboardKader({ namaProduk, fitur = {}, ringkasan = {} 
       <main className="login-page">
         <section className="login-card">
           <h1>Akses ditolak</h1>
-          <p className="sub">Dashboard Kader hanya dapat dibuka oleh pengguna dengan peran Kader.</p>
+          <p className="sub">Dashboard hanya dapat dibuka oleh Kader dan Bidan/Admin.</p>
           <button type="button" className="tombol tombol-utama" onClick={keluar}>
             Keluar
           </button>

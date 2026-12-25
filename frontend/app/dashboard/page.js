@@ -1,11 +1,11 @@
-// Halaman Dashboard Kader. Konfigurasi produk diambil dari GET /api/config
+// Halaman Dashboard. Konfigurasi produk diambil dari GET /api/config
 // dan ringkasan jumlah dari GET /health (keduanya sudah ada di docs/api.md).
 // Data kegiatan dan kunjungan menunggu endpoint backend berikutnya.
 import DashboardKader from '../../core/dashboard/DashboardKader';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata = { title: 'Dashboard Kader — Sistem Informasi Posyandu' };
+export const metadata = { title: 'Dashboard — Sistem Informasi Posyandu' };
 
 function alamatBackend() {
   return (process.env.API_URL || 'http://localhost:8080').replace(/\/$/, '');

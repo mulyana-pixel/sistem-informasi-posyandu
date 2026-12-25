@@ -12,8 +12,8 @@ import Kerangka from '../shared/Kerangka';
 
 const KUNCI_TOKEN = 'posyandu_token';
 const KUNCI_PENGGUNA = 'posyandu_pengguna';
-const PERAN_DIIZINKAN = ['KADER'];
-const LABEL_PERAN = { KADER: 'Kader' };
+const PERAN_DIIZINKAN = ['KADER', 'BIDAN_ADMIN'];
+const LABEL_PERAN = { KADER: 'Kader', BIDAN_ADMIN: 'Bidan/Admin' };
 
 const FORM_KOSONG = { title: '', date: '', startTime: '', endTime: '', location: '' };
 
@@ -246,7 +246,7 @@ export default function JadwalKegiatan({ namaProduk, fitur = {} }) {
           <h1>{status === 'terlarang' ? 'Akses ditolak' : 'Jadwal Kegiatan'}</h1>
           <p className="sub">
             {status === 'terlarang'
-              ? 'Halaman jadwal kegiatan hanya dapat dibuka oleh pengguna dengan peran Kader.'
+              ? 'Halaman ini hanya dapat dibuka oleh Kader dan Bidan/Admin.'
               : galat}
           </p>
           <button

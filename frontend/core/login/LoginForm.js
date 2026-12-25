@@ -8,12 +8,6 @@ import { useEffect, useState } from 'react';
 const KUNCI_TOKEN = 'posyandu_token';
 const KUNCI_PENGGUNA = 'posyandu_pengguna';
 
-const LABEL_PERAN = {
-  KADER: 'Kader',
-  BIDAN_ADMIN: 'Bidan/Admin',
-  IBU: 'Ibu',
-};
-
 export default function LoginForm({ namaProduk, fitur = {} }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -56,11 +50,11 @@ export default function LoginForm({ namaProduk, fitur = {} }) {
   }, []);
 
   // Sesudah login (atau sesi lama masih berlaku) langsung masuk
-  // dashboard kader / Portal Ibu tanpa klik tambahan.
+  // dashboard / Portal Ibu tanpa klik tambahan.
   useEffect(() => {
     if (!pengguna) return;
     const peran = pengguna.roles || [];
-    if (peran.includes('KADER')) {
+    if (peran.includes('KADER') || peran.includes('BIDAN_ADMIN')) {
       window.location.replace('/dashboard');
     } else if (peran.includes('IBU') && fitur.portalIbu) {
       window.location.replace('/portal');
@@ -100,54 +94,16 @@ export default function LoginForm({ namaProduk, fitur = {} }) {
     }
   }
 
-  function keluar() {
-    localStorage.removeItem(KUNCI_TOKEN);
-    localStorage.removeItem(KUNCI_PENGGUNA);
-    setPengguna(null);
-    setUsername('');
-    setPassword('');
-    setGalat('');
-  }
-
+  // Selama pindah halaman sesudah login, form tidak ditampilkan lagi.
   if (pengguna) {
-    const peranKader = (pengguna.roles || []).includes('KADER');
-    // Ibu diarahkan ke Portal Ibu bila fiturnya aktif (FR-PORTAL-01).
-    const peranIbu = (pengguna.roles || []).includes('IBU') && fitur.portalIbu;
-    const tujuanLanjut = peranKader ? '/dashboard' : peranIbu ? '/portal' : '/data';
-    return (
-      <section className="login-card">
-        <p className="eyebrow">Akses Akun · {namaProduk}</p>
-        <h1>Anda sudah masuk</h1>
-        <dl className="info-pengguna">
-          <div>
-            <dt>Nama</dt>
-            <dd>{pengguna.name}</dd>
-          </div>
-          <div>
-            <dt>Nama pengguna</dt>
-            <dd>{pengguna.username}</dd>
-          </div>
-          <div>
-            <dt>Peran</dt>
-            <dd>
-              {(pengguna.roles || []).map((r) => (
-                <span className="peran" key={r}>
-                  {LABEL_PERAN[r] || r}
-                </span>
-              ))}
-            </dd>
-          </div>
-        </dl>
-        <div className="aksi-login">
-          <a className="tombol tombol-utama" href={tujuanLanjut}>
-            {peranKader ? 'Buka Dashboard' : peranIbu ? 'Buka Portal Ibu' : 'Buka Data Ibu & Balita'}
-          </a>
-          <button type="button" className="tombol tombol-kedua" onClick={keluar}>
-            Keluar
-          </button>
-        </div>
-      </section>
-    );
+    const peran = pengguna.roles || [];
+    if (peran.includes('KADER') || peran.includes('BIDAN_ADMIN') || (peran.includes('IBU') && fitur.portalIbu)) {
+      return (
+        <section className="login-card">
+          <p className="sub">Masuk…</p>
+        </section>
+      );
+    }
   }
 
   return (

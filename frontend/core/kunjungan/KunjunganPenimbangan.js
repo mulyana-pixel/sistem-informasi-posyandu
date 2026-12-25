@@ -148,7 +148,7 @@ export default function KunjunganPenimbangan({ namaProduk, fitur = {} }) {
         const p = sesi.data.pengguna;
         if (batal) return;
         setPengguna(p);
-        if (!p || !(p.roles || []).includes('KADER')) {
+        if (!p || !(p.roles || []).some((r) => r === 'KADER' || r === 'BIDAN_ADMIN')) {
           setStatus('terlarang');
           return;
         }
@@ -305,7 +305,7 @@ export default function KunjunganPenimbangan({ namaProduk, fitur = {} }) {
           <h1>{status === 'terlarang' ? 'Akses ditolak' : 'Kunjungan & Penimbangan'}</h1>
           <p className="sub">
             {status === 'terlarang'
-              ? 'Halaman ini hanya dapat dibuka oleh pengguna dengan peran Kader.'
+              ? 'Halaman ini hanya dapat dibuka oleh Kader dan Bidan/Admin.'
               : galat}
           </p>
           <button
