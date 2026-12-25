@@ -1,0 +1,87 @@
+name: Uji dan deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+          cache-dependency-path: backend/go.sum
+      - name: Uji backend Go
+        working-directory: backend
+        run: go test ./...
+
+  bangun:
+    needs: uji
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Pasang dependensi frontend
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
+      - name: Build Posyandu Dasar
+        working-directory: frontend
+        env:
+          NEXT_PUBLIC_API_URL: https://backend-dasar-production.up.railway.app
+          NEXT_PUBLIC_BASE_PATH: /sistem-informasi-posyandu/dasar
+        run: |
+          npm run build
+          mkdir -p ../_site/dasar
+          cp -r out/. ../_site/dasar/
+      - name: Build Posyandu Lengkap
+        working-directory: frontend
+        env:
+          NEXT_PUBLIC_API_URL: https://backend-lengkap-production.up.railway.app
+          NEXT_PUBLIC_BASE_PATH: /sistem-informasi-posyandu/lengkap
+        run: |
+          npm run build
+          mkdir -p ../_site/lengkap
+          cp -r out/. ../_site/lengkap/
+      - name: Halaman akar pilihan konfigurasi
+        run: |
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="id">
+          <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>Sistem Informasi Posyandu</title></head>
+          <body style="font-family:system-ui,sans-serif;margin:3rem auto;max-width:32rem;padding:0 1rem;color:#172f2b">
+          <h1>Sistem Informasi Posyandu</h1>
+          <p>Pilih konfigurasi produk:</p>
+          <p><a href="dasar/">Posyandu Dasar</a> · <a href="lengkap/">Posyandu Lengkap</a></p>
+          </body></html>
+          HTML
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: bangun
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
