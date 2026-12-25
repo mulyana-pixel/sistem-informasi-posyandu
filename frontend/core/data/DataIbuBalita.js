@@ -104,6 +104,8 @@ export default function DataIbuBalita({ namaProduk, fitur = {} }) {
   const [idUbahIbu, setIdUbahIbu] = useState(null);
   const [formBalita, setFormBalita] = useState(FORM_BALITA_KOSONG);
   const [idUbahBalita, setIdUbahBalita] = useState(null);
+  const [formIbuTerbuka, setFormIbuTerbuka] = useState(false);
+  const [formBalitaTerbuka, setFormBalitaTerbuka] = useState(false);
 
   const [detail, setDetail] = useState(null);
   const [ibuAkun, setIbuAkun] = useState(null);
@@ -226,14 +228,16 @@ export default function DataIbuBalita({ namaProduk, fitur = {} }) {
       name: ibu.name || '',
       phone: fitur.dataKontakIbu ? ibu.phone || '' : '',
     });
+    setFormIbuTerbuka(true);
     if (formIbuRef.current) {
       formIbuRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 
-  function batalUbahIbu() {
+  function batalIbu() {
     setIdUbahIbu(null);
     setFormIbu(FORM_IBU_KOSONG);
+    setFormIbuTerbuka(false);
     setGalat('');
   }
 
@@ -276,6 +280,7 @@ export default function DataIbuBalita({ namaProduk, fitur = {} }) {
       );
       setIdUbahIbu(null);
       setFormIbu(FORM_IBU_KOSONG);
+      setFormIbuTerbuka(false);
       await muatIbu();
     } catch {
       setGalat('Backend tidak bisa dihubungi. Coba lagi.');
@@ -294,14 +299,16 @@ export default function DataIbuBalita({ namaProduk, fitur = {} }) {
       birthDate: balita.birthDate || '',
       sex: balita.sex || '',
     });
+    setFormBalitaTerbuka(true);
     if (formBalitaRef.current) {
       formBalitaRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 
-  function batalUbahBalita() {
+  function batalBalita() {
     setIdUbahBalita(null);
     setFormBalita(FORM_BALITA_KOSONG);
+    setFormBalitaTerbuka(false);
     setGalat('');
   }
 
@@ -357,6 +364,7 @@ export default function DataIbuBalita({ namaProduk, fitur = {} }) {
       }
       setIdUbahBalita(null);
       setFormBalita(FORM_BALITA_KOSONG);
+      setFormBalitaTerbuka(false);
       await muatBalita();
     } catch {
       setGalat('Backend tidak bisa dihubungi. Coba lagi.');
@@ -588,17 +596,17 @@ export default function DataIbuBalita({ namaProduk, fitur = {} }) {
         <section className="panel data-form-panel" ref={formIbuRef}>
           <div className="panel-kepala">
             <h2>{idUbahIbu != null ? 'Ubah Data Ibu' : 'Tambah Data Ibu'}</h2>
-            {idUbahIbu != null && (
+            {!formIbuTerbuka && (
               <button
                 type="button"
-                className="tombol tombol-kedua data-tombol-kecil"
-                onClick={batalUbahIbu}
-                disabled={menyimpan !== ''}
+                className="tombol tombol-utama data-tombol-kecil"
+                onClick={() => setFormIbuTerbuka(true)}
               >
-                Batal ubah
+                Tambah Ibu
               </button>
             )}
           </div>
+          {formIbuTerbuka && (
           <form className="layanan-form data-form" onSubmit={simpanIbu} noValidate>
             <label>
               Nama ibu
@@ -636,24 +644,33 @@ export default function DataIbuBalita({ namaProduk, fitur = {} }) {
                     ? 'Simpan Perubahan'
                     : 'Tambah Ibu'}
               </button>
+              <button
+                type="button"
+                className="tombol tombol-kedua kunjungan-tombol"
+                onClick={batalIbu}
+                disabled={menyimpan !== ''}
+              >
+                Batal
+              </button>
             </div>
           </form>
+          )}
         </section>
 
         <section className="panel data-form-panel" ref={formBalitaRef}>
           <div className="panel-kepala">
             <h2>{idUbahBalita != null ? 'Ubah Data Balita' : 'Tambah Data Balita'}</h2>
-            {idUbahBalita != null && (
+            {!formBalitaTerbuka && (
               <button
                 type="button"
-                className="tombol tombol-kedua data-tombol-kecil"
-                onClick={batalUbahBalita}
-                disabled={menyimpan !== ''}
+                className="tombol tombol-utama data-tombol-kecil"
+                onClick={() => setFormBalitaTerbuka(true)}
               >
-                Batal ubah
+                Tambah Balita
               </button>
             )}
           </div>
+          {formBalitaTerbuka && (
           <form className="layanan-form data-form" onSubmit={simpanBalita} noValidate>
             <label>
               Ibu
@@ -720,9 +737,18 @@ export default function DataIbuBalita({ namaProduk, fitur = {} }) {
                     ? 'Simpan Perubahan'
                     : 'Tambah Balita'}
               </button>
+              <button
+                type="button"
+                className="tombol tombol-kedua kunjungan-tombol"
+                onClick={batalBalita}
+                disabled={menyimpan !== ''}
+              >
+                Batal
+              </button>
             </div>
           </form>
-          {daftarIbu.length === 0 && (
+          )}
+          {formBalitaTerbuka && daftarIbu.length === 0 && (
             <p className="panel-catatan">Tambahkan data ibu terlebih dahulu sebelum menambah balita.</p>
           )}
         </section>

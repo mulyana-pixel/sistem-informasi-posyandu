@@ -13,6 +13,7 @@ export default function LoginForm({ namaProduk, fitur = {} }) {
   const [password, setPassword] = useState('');
   const [galat, setGalat] = useState('');
   const [memproses, setMemproses] = useState(false);
+  const [lihatSandi, setLihatSandi] = useState(false);
   const [pengguna, setPengguna] = useState(null);
 
   // Kalau masih ada token tersimpan, periksa ke GET /api/auth/me.
@@ -125,16 +126,40 @@ export default function LoginForm({ namaProduk, fitur = {} }) {
         />
 
         <label htmlFor="password">Kata sandi</label>
-        <input
-          id="password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          placeholder="Masukkan kata sandi"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          disabled={memproses}
-        />
+        <div className="kolom-sandi">
+          <input
+            id="password"
+            name="password"
+            type={lihatSandi ? 'text' : 'password'}
+            autoComplete="current-password"
+            placeholder="Masukkan kata sandi"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            disabled={memproses}
+          />
+          <button
+            type="button"
+            className="tombol-mata"
+            onClick={() => setLihatSandi((v) => !v)}
+            aria-label={lihatSandi ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
+            aria-pressed={lihatSandi}
+            disabled={memproses}
+          >
+            {lihatSandi ? (
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                <line x1="2" y1="2" x2="22" y2="22" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            )}
+          </button>
+        </div>
 
         {galat && (
           <p className="galat" role="alert">

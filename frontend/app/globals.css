@@ -35,6 +35,11 @@ h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em
 .login-form input::placeholder { color: var(--redup); }
 input:focus, select:focus { outline: 2px solid var(--aksen); outline-offset: 1px; border-color: var(--aksen); }
 .login-form input:disabled { background: #eef4f1; }
+.kolom-sandi { position: relative; }
+.kolom-sandi input { padding-right: 46px; }
+.tombol-mata { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--redup); cursor: pointer; }
+.tombol-mata:hover:not(:disabled) { color: var(--aksen); background: #eef4f1; }
+.tombol-mata:disabled { opacity: 0.65; cursor: not-allowed; }
 .galat { color: #8f1d1d; background: #fbeaea; border-radius: 9px; padding: 10px 12px; font-size: 14px; margin: 10px 0 0; }
 .tombol { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 600; font-size: 13px; min-height: 40px; padding: 11px 16px; border-radius: 9px; border: 1px solid transparent; cursor: pointer; text-decoration: none; }
 .tombol:disabled { opacity: 0.65; cursor: not-allowed; }
