@@ -154,7 +154,6 @@ export default function LoginForm({ namaProduk, fitur = {} }) {
     <section className="login-card">
       <p className="eyebrow">Akses Akun · {namaProduk}</p>
       <h1>Masuk ke Posyandu</h1>
-      <p className="sub">Masukkan nama pengguna dan kata sandi.</p>
 
       <form className="login-form" onSubmit={kirim} noValidate>
         <label htmlFor="username">Nama pengguna</label>

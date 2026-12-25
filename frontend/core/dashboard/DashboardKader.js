@@ -196,9 +196,7 @@ export default function DashboardKader({ namaProduk, fitur = {}, ringkasan = {} 
 
         <header className="dashboard-header">
           <div>
-            <p className="eyebrow">Ruang Kerja / Dashboard</p>
             <h1>Selamat datang, {pengguna?.name}</h1>
-            <p className="sub">Pantau kegiatan, kunjungan, dan layanan Posyandu Melati.</p>
           </div>
         </header>
 
@@ -206,22 +204,18 @@ export default function DashboardKader({ namaProduk, fitur = {}, ringkasan = {} 
           <a className="ringkasan-card" href="/data">
             <span>Balita terdaftar</span>
             <strong>{ringkasan.jumlahBalita ?? '—'}</strong>
-            <small>Lihat data ibu &amp; balita →</small>
           </a>
           <a className="ringkasan-card" href="/jadwal">
             <span>Kegiatan terjadwal</span>
             <strong>{ringkasan.jumlahKegiatan ?? '—'}</strong>
-            <small>Lihat jadwal kegiatan →</small>
           </a>
           <a className="ringkasan-card" href="/kunjungan">
             <span>Kunjungan &amp; penimbangan</span>
             <strong>Check-in</strong>
-            <small>Catat kunjungan balita →</small>
           </a>
           <a className="ringkasan-card" href="/laporan">
             <span>Laporan</span>
             <strong>Rekap</strong>
-            <small>{fitur.eksporLaporan ? 'Laporan & ekspor →' : 'Laporan dasar →'}</small>
           </a>
         </section>
 
@@ -265,9 +259,6 @@ export default function DashboardKader({ namaProduk, fitur = {}, ringkasan = {} 
               <div className="kosong">
                 <p>Belum ada data rencana hadir.</p>
               </div>
-              <p className="panel-catatan">
-                Rencana hadir ditampilkan terpisah dan tidak dihitung sebagai kehadiran resmi.
-              </p>
             </article>
           )}
         </div>
@@ -277,7 +268,7 @@ export default function DashboardKader({ namaProduk, fitur = {}, ringkasan = {} 
             <h2>Kunjungan terakhir</h2>
           </div>
           <div className="kosong">
-            <p>Data kunjungan belum tersedia dari backend.</p>
+            <p>Belum ada data kunjungan.</p>
           </div>
         </article>
 

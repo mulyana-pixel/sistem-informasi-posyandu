@@ -232,9 +232,6 @@ export default function PortalIbu({ namaProduk, fitur = {} }) {
       <header className="dashboard-header">
         <div>
           <h1>Portal Ibu</h1>
-          <p className="sub">
-            {namaProduk} · masuk sebagai {portal?.motherName || pengguna?.name} (Ibu)
-          </p>
         </div>
         <div className="kunjungan-aksi-kepala">
           <button type="button" className="tombol tombol-kedua" onClick={keluar}>
@@ -256,8 +253,7 @@ export default function PortalIbu({ namaProduk, fitur = {} }) {
 
       {!fitur.portalIbu || portalTidakAktif ? (
         <p className="peringatan" role="status">
-          Fitur Portal Ibu tidak aktif untuk produk ini atau data ibu tidak ditemukan, jadi
-          jadwal dan data anak belum bisa ditampilkan.
+Portal Ibu tidak tersedia.
         </p>
       ) : memuat ? (
         <div className="kosong">
@@ -289,18 +285,6 @@ export default function PortalIbu({ namaProduk, fitur = {} }) {
               <div className="kosong">
                 <p>Belum ada kegiatan berikutnya yang terjadwal.</p>
               </div>
-            )}
-            {kegiatan && !fitur.konfirmasiKehadiran && (
-              <p className="panel-catatan">
-                Fitur konfirmasi kehadiran tidak aktif untuk produk ini, jadi rencana hadir belum
-                bisa dinyatakan dari halaman ini.
-              </p>
-            )}
-            {bisaKonfirmasi && (
-              <p className="panel-catatan">
-                Rencana hadir membantu kader menyiapkan kegiatan, tetapi bukan kehadiran resmi.
-                Kehadiran resmi dicatat kader saat check-in di Posyandu.
-              </p>
             )}
           </section>
 

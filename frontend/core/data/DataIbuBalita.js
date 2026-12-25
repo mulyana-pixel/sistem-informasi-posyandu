@@ -551,17 +551,6 @@ export default function DataIbuBalita({ namaProduk, fitur = {} }) {
       <header className="dashboard-header">
         <div>
           <h1>Data Ibu &amp; Balita</h1>
-          <p className="sub">
-            {namaProduk} · masuk sebagai {pengguna?.name} ({peranTampil})
-          </p>
-        </div>
-        <div className="kunjungan-aksi-kepala">
-          <a className="tombol tombol-kedua" href="/dashboard">
-            Dashboard
-          </a>
-          <button type="button" className="tombol tombol-kedua" onClick={keluar}>
-            Keluar
-          </button>
         </div>
       </header>
 
@@ -789,9 +778,6 @@ export default function DataIbuBalita({ namaProduk, fitur = {} }) {
               </button>
             </div>
           </form>
-          <p className="panel-catatan">
-            Sampaikan nama pengguna dan kata sandi awal kepada ibu setelah akun dibuat.
-          </p>
         </section>
       )}
 
@@ -892,8 +878,7 @@ export default function DataIbuBalita({ namaProduk, fitur = {} }) {
                     </div>
                   ) : detail.imunisasiTidakAktif ? (
                     <p className="peringatan" role="status">
-                      Fitur imunisasi tidak aktif atau data tidak ditemukan, jadi riwayat imunisasi
-                      belum bisa ditampilkan.
+Riwayat imunisasi tidak tersedia.
                     </p>
                   ) : detail.imunisasiGalat ? (
                     <p className="galat" role="alert">

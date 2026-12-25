@@ -364,17 +364,6 @@ export default function LayananTambahan({ namaProduk, fitur = {} }) {
       <header className="dashboard-header">
         <div>
           <h1>Imunisasi, Vitamin/PMT &amp; Penyuluhan</h1>
-          <p className="sub">
-            {namaProduk} · masuk sebagai {pengguna?.name} ({peranTampil})
-          </p>
-        </div>
-        <div className="kunjungan-aksi-kepala">
-          <a className="tombol tombol-kedua" href="/dashboard">
-            Dashboard
-          </a>
-          <button type="button" className="tombol tombol-kedua" onClick={keluar}>
-            Keluar
-          </button>
         </div>
       </header>
 
@@ -390,8 +379,7 @@ export default function LayananTambahan({ namaProduk, fitur = {} }) {
       )}
       {!adaFiturAktif && (
         <p className="peringatan" role="status">
-          Fitur imunisasi, vitamin/PMT, dan penyuluhan tidak aktif untuk produk ini, jadi belum
-          ada yang bisa dicatat di halaman ini.
+Fitur layanan tidak aktif.
         </p>
       )}
 
@@ -444,8 +432,7 @@ export default function LayananTambahan({ namaProduk, fitur = {} }) {
 
           {imunisasiTidakAktif ? (
             <p className="peringatan" role="status">
-              Fitur imunisasi tidak aktif atau data tidak ditemukan, jadi pencatatan imunisasi
-              belum bisa dilakukan.
+Pencatatan imunisasi tidak tersedia.
             </p>
           ) : (
             <>
@@ -559,8 +546,7 @@ export default function LayananTambahan({ namaProduk, fitur = {} }) {
 
           {vitaminTidakAktif ? (
             <p className="peringatan" role="status">
-              Fitur vitamin/PMT tidak aktif atau data tidak ditemukan, jadi pencatatan vitamin/PMT
-              belum bisa dilakukan.
+Pencatatan vitamin/PMT tidak tersedia.
             </p>
           ) : (
             <>
@@ -654,8 +640,7 @@ export default function LayananTambahan({ namaProduk, fitur = {} }) {
 
           {penyuluhanTidakAktif ? (
             <p className="peringatan" role="status">
-              Fitur penyuluhan tidak aktif atau data tidak ditemukan, jadi materi penyuluhan belum
-              bisa ditambah atau ditampilkan.
+Materi penyuluhan tidak tersedia.
             </p>
           ) : (
             <>

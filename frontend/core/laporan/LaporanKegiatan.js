@@ -227,9 +227,6 @@ export default function LaporanKegiatan({ namaProduk, fitur = {} }) {
       <header className="dashboard-header">
         <div>
           <h1>Laporan Dasar per Kegiatan</h1>
-          <p className="sub">
-            {namaProduk} · masuk sebagai {pengguna?.name} ({peranTampil})
-          </p>
         </div>
         <div className="kunjungan-aksi-kepala laporan-aksi-kepala">
           {fitur.eksporLaporan && (
@@ -251,12 +248,6 @@ export default function LaporanKegiatan({ namaProduk, fitur = {} }) {
               </button>
             </>
           )}
-          <a className="tombol tombol-kedua" href="/dashboard">
-            Dashboard
-          </a>
-          <button type="button" className="tombol tombol-kedua" onClick={keluar}>
-            Keluar
-          </button>
         </div>
       </header>
 
@@ -272,9 +263,7 @@ export default function LaporanKegiatan({ namaProduk, fitur = {} }) {
       )}
       {dataLaporanAda === false && (
         <p className="peringatan" role="status">
-          Fitur laporan tidak aktif atau data laporan tidak ditemukan, jadi jumlah check-in
-          resmi dan jumlah ditimbang belum bisa ditampilkan. Daftar kegiatan di bawah ini
-          sudah diambil langsung dari backend.
+Data laporan tidak tersedia.
         </p>
       )}
 
@@ -360,10 +349,6 @@ export default function LaporanKegiatan({ namaProduk, fitur = {} }) {
             </table>
           </div>
         )}
-        <p className="panel-catatan">
-          Kehadiran resmi hanya berasal dari check-in kader pada hari kegiatan. Rencana hadir
-          dari Portal Ibu tidak dihitung dalam laporan ini.
-        </p>
       </section>
     </Kerangka>
   );

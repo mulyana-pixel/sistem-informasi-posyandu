@@ -325,17 +325,6 @@ export default function KunjunganPenimbangan({ namaProduk, fitur = {} }) {
       <header className="dashboard-header">
         <div>
           <h1>Kunjungan &amp; Penimbangan</h1>
-          <p className="sub">
-            {namaProduk} · masuk sebagai {pengguna?.name} (Kader)
-          </p>
-        </div>
-        <div className="kunjungan-aksi-kepala">
-          <a className="tombol tombol-kedua" href="/dashboard">
-            Dashboard
-          </a>
-          <button type="button" className="tombol tombol-kedua" onClick={keluar}>
-            Keluar
-          </button>
         </div>
       </header>
 
@@ -351,9 +340,7 @@ export default function KunjunganPenimbangan({ namaProduk, fitur = {} }) {
       )}
       {dataKunjunganAda === false && (
         <p className="peringatan" role="status">
-          Data kunjungan kegiatan ini tidak ditemukan, jadi status check-in dan penimbangan
-          belum bisa ditampilkan atau dicatat. Coba pilih kegiatan lain; daftar kegiatan dan
-          balita di bawah ini sudah diambil langsung dari backend.
+Data kunjungan tidak ditemukan. Pilih kegiatan lain.
         </p>
       )}
 

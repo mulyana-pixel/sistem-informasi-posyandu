@@ -271,17 +271,6 @@ export default function JadwalKegiatan({ namaProduk, fitur = {} }) {
       <header className="dashboard-header">
         <div>
           <h1>Jadwal Kegiatan</h1>
-          <p className="sub">
-            {namaProduk} · masuk sebagai {pengguna?.name} ({peranTampil})
-          </p>
-        </div>
-        <div className="kunjungan-aksi-kepala">
-          <a className="tombol tombol-kedua" href="/dashboard">
-            Dashboard
-          </a>
-          <button type="button" className="tombol tombol-kedua" onClick={keluar}>
-            Keluar
-          </button>
         </div>
       </header>
 
@@ -475,10 +464,6 @@ export default function JadwalKegiatan({ namaProduk, fitur = {} }) {
             })}
           </ul>
         )}
-        <p className="panel-catatan">
-          Kegiatan yang sudah lewat berstatus Selesai, sedangkan kegiatan hari ini dan mendatang
-          berstatus Akan datang.
-        </p>
       </section>
     </Kerangka>
   );
