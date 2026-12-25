@@ -238,3 +238,16 @@ span.menu-item { cursor: default; }
   .data-aksi { width: 100%; }
   .data-aksi .tombol { flex: 1 1 120px; }
 }
+
+/* Grafik Pertumbuhan */
+.grafik-pertumbuhan { margin-bottom: 16px; }
+.grafik-pertumbuhan .galat, .grafik-pertumbuhan .peringatan { margin: 0; }
+.grafik-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grafik-kartu { min-width: 0; background: #f9fbfa; border: 1px solid #eef2ef; border-radius: 8px; padding: 10px 12px; }
+.grafik-kartu h4 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #33413a; }
+.grafik-svg { display: block; width: 100%; height: auto; }
+.grafik-pilih-anak { font: inherit; font-size: 14px; padding: 7px 10px; border: 1px solid #cbd8d0; border-radius: 8px; background: #fff; color: inherit; max-width: 100%; }
+.grafik-nama-anak { color: #5b6a62; font-size: 13px; }
+@media (max-width: 700px) {
+  .grafik-grid { grid-template-columns: 1fr; }
+}

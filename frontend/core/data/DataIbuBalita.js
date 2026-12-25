@@ -11,6 +11,7 @@
 //   POST /api/children                  -> isi { motherId, name, birthDate, sex }
 //   PUT  /api/children/{id}             -> isi { motherId, name, birthDate, sex }
 //   GET  /api/children/{id}             -> { child, measurements: [...] }
+//   GET  /api/children/{id}/growth      -> { child, points: [...] } bila Grafik Pertumbuhan aktif
 //   GET  /api/immunizations?childId=    -> { immunizations: [...] } bila Imunisasi aktif
 //   POST /api/mothers/{id}/portal-account -> isi { username, password } bila Portal Ibu aktif
 //
@@ -19,6 +20,7 @@
 // tidak aktif untuk produk ini atau datanya tidak ditemukan.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import GrafikPertumbuhan from '../../features/grafik-pertumbuhan/GrafikPertumbuhan';
 
 const KUNCI_TOKEN = 'posyandu_token';
 const KUNCI_PENGGUNA = 'posyandu_pengguna';
@@ -844,6 +846,13 @@ export default function DataIbuBalita({ namaProduk, fitur = {} }) {
                   </dd>
                 </div>
               </dl>
+
+              {fitur.grafikPertumbuhan && (
+                <>
+                  <h3 className="data-subjudul">Grafik Pertumbuhan</h3>
+                  <GrafikPertumbuhan childId={detail.id} />
+                </>
+              )}
 
               <h3 className="data-subjudul">Riwayat Penimbangan</h3>
               {(!detail.measurements || detail.measurements.length === 0) ? (

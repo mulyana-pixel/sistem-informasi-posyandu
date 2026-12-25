@@ -7,8 +7,8 @@
 // berikutnya. Rencana hadir bukan kehadiran resmi: kehadiran resmi
 // hanya dari check-in kader (FR-KONF-03).
 //
-// Endpoint backend (backend/core/portal.go, hanya ada bila fiturnya
-// aktif pada konfigurasi produk, hanya peran IBU):
+// Endpoint backend (backend/core/portal.go dan ringkasan.go, hanya ada
+// bila fiturnya aktif pada konfigurasi produk, hanya peran IBU):
 //   GET /api/portal/me
 //     -> { portal: { motherName, nextActivity, children,
 //                    immunizations?, materials? } }
@@ -21,12 +21,16 @@
 //   PUT /api/portal/activities/{id}/confirmation
 //     -> isi { childId, status } dengan status BERENCANA_HADIR atau
 //        BATAL; jawaban { activityId, childId, status }.
+//   GET /api/children/{id}/growth (dari fitur Grafik Pertumbuhan)
+//     -> { child, points: [{ date, weightKg, heightCm }] } untuk anak
+//        milik ibu yang login.
 //
 // Jawaban 404 di sini berarti fiturnya tidak aktif untuk produk ini
 // atau datanya tidak ditemukan, bukan backend belum tersedia. Akun
 // IBU yang belum terhubung ke data ibu dijawab 403 oleh backend.
 
 import { useEffect, useState } from 'react';
+import GrafikPertumbuhan from '../../features/grafik-pertumbuhan/GrafikPertumbuhan';
 
 const KUNCI_TOKEN = 'posyandu_token';
 const KUNCI_PENGGUNA = 'posyandu_pengguna';
@@ -78,6 +82,7 @@ export default function PortalIbu({ namaProduk, fitur = {} }) {
   const [pesan, setPesan] = useState('');
   const [memuat, setMemuat] = useState(false);
   const [memproses, setMemproses] = useState('');
+  const [anakGrafikId, setAnakGrafikId] = useState(null);
 
   // Periksa sesi, lalu muat data portal ibu yang login.
   useEffect(() => {
@@ -218,6 +223,8 @@ export default function PortalIbu({ namaProduk, fitur = {} }) {
   const kegiatan = portal?.nextActivity || null;
   const daftarAnak = portal?.children || [];
   const bisaKonfirmasi = Boolean(fitur.konfirmasiKehadiran && kegiatan);
+  const anakGrafik =
+    daftarAnak.find((a) => String(a.id) === String(anakGrafikId)) || daftarAnak[0] || null;
 
   return (
     <main className="kunjungan-main portal-main">
@@ -373,6 +380,31 @@ export default function PortalIbu({ namaProduk, fitur = {} }) {
               </ul>
             )}
           </section>
+
+          {fitur.grafikPertumbuhan && anakGrafik && (
+            <section className="panel portal-panel" aria-label="Grafik pertumbuhan">
+              <div className="panel-kepala">
+                <h2>Grafik Pertumbuhan</h2>
+                {daftarAnak.length > 1 ? (
+                  <select
+                    className="grafik-pilih-anak"
+                    value={anakGrafik.id}
+                    onChange={(e) => setAnakGrafikId(e.target.value)}
+                    aria-label="Pilih anak untuk grafik pertumbuhan"
+                  >
+                    {daftarAnak.map((anak) => (
+                      <option key={anak.id} value={anak.id}>
+                        {anak.name}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <span className="grafik-nama-anak">{anakGrafik.name}</span>
+                )}
+              </div>
+              <GrafikPertumbuhan childId={anakGrafik.id} />
+            </section>
+          )}
 
           {portal?.immunizations && (
             <section className="panel portal-panel" aria-label="Riwayat imunisasi anak">
